@@ -1,0 +1,658 @@
+[
+  {
+    "id": "forest-ranger-6906b0",
+    "title": "Forest Ranger",
+    "kit": "nature-forest-kit-f29d6a",
+    "class": "character",
+    "triangles": 3829,
+    "has_skeleton": true,
+    "size_m": {
+      "x": 1.67,
+      "y": 1.78,
+      "z": 0.56
+    },
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "credit": "Forest Ranger by Polyfork (https://polyfork.dev/asset/forest-ranger-6906b0), CC BY 4.0",
+    "bytes": 836656
+  },
+  {
+    "id": "infantry-rifleman-c1c0a5",
+    "title": "Infantry Rifleman",
+    "kit": "world-war-ii-ba2289",
+    "class": "character",
+    "triangles": 3651,
+    "has_skeleton": true,
+    "size_m": {
+      "x": 1.91,
+      "y": 1.82,
+      "z": 0.85
+    },
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "credit": "Infantry Rifleman by Polyfork (https://polyfork.dev/asset/infantry-rifleman-c1c0a5), CC BY 4.0",
+    "bytes": 805196
+  },
+  {
+    "id": "squad-officer-e5c52b",
+    "title": "Squad Officer",
+    "kit": "world-war-ii-ba2289",
+    "class": "character",
+    "triangles": 3279,
+    "has_skeleton": true,
+    "size_m": {
+      "x": 1.77,
+      "y": 1.8,
+      "z": 0.36
+    },
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "credit": "Squad Officer by Polyfork (https://polyfork.dev/asset/squad-officer-e5c52b), CC BY 4.0",
+    "bytes": 760904
+  },
+  {
+    "id": "service-robot-93f82e",
+    "title": "Service Robot",
+    "kit": "space-base-kit-cf65de",
+    "class": "character",
+    "triangles": 2706,
+    "has_skeleton": true,
+    "size_m": {
+      "x": 1.69,
+      "y": 1.78,
+      "z": 0.42
+    },
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "credit": "Service Robot by Polyfork (https://polyfork.dev/asset/service-robot-93f82e), CC BY 4.0",
+    "bytes": 626300
+  },
+  {
+    "id": "cove-trader-0f94a6",
+    "title": "Cove Trader",
+    "kit": "pirate-cove-2ebea4",
+    "class": "character",
+    "triangles": 3805,
+    "has_skeleton": true,
+    "size_m": {
+      "x": 1.69,
+      "y": 1.8,
+      "z": 0.43
+    },
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "credit": "Cove Trader by Polyfork (https://polyfork.dev/asset/cove-trader-0f94a6), CC BY 4.0",
+    "bytes": 842108
+  },
+  {
+    "id": "observation-tower-69b692",
+    "title": "Observation Tower",
+    "kit": "space-base-kit-cf65de",
+    "class": "building",
+    "triangles": 1366,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 4,
+      "y": 12.21,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "Observation Tower by Polyfork (https://polyfork.dev/asset/observation-tower-69b692), CC BY 4.0",
+    "bytes": 157672
+  },
+  {
+    "id": "concrete-pillbox-ea855a",
+    "title": "Concrete Pillbox",
+    "kit": "world-war-ii-ba2289",
+    "class": "building",
+    "triangles": 780,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 4,
+      "y": 2.17,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "Concrete Pillbox by Polyfork (https://polyfork.dev/asset/concrete-pillbox-ea855a), CC BY 4.0",
+    "bytes": 91512
+  },
+  {
+    "id": "timber-dugout-shelter-bbb56d",
+    "title": "Timber Dugout Shelter",
+    "kit": "world-war-ii-ba2289",
+    "class": "building",
+    "triangles": 1418,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 4,
+      "y": 2.56,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "Timber Dugout Shelter by Polyfork (https://polyfork.dev/asset/timber-dugout-shelter-bbb56d), CC BY 4.0",
+    "bytes": 165688
+  },
+  {
+    "id": "cargo-crate-696892",
+    "title": "Cargo Crate",
+    "kit": "space-base-kit-cf65de",
+    "class": "prop",
+    "triangles": 736,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 1.24,
+      "y": 1.2,
+      "z": 1.29
+    },
+    "clips": [],
+    "credit": "Cargo Crate by Polyfork (https://polyfork.dev/asset/cargo-crate-696892), CC BY 4.0",
+    "bytes": 85988
+  },
+  {
+    "id": "supply-crate-57aa8d",
+    "title": "Supply Crate",
+    "kit": "spaceship-wars-kit-234642",
+    "class": "prop",
+    "triangles": 538,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 1,
+      "y": 1,
+      "z": 0.95
+    },
+    "clips": [],
+    "credit": "Supply Crate by Polyfork (https://polyfork.dev/asset/supply-crate-57aa8d), CC BY 4.0",
+    "bytes": 63368
+  },
+  {
+    "id": "fuel-drum-d65fa4",
+    "title": "Fuel Drum",
+    "kit": "spaceship-wars-kit-234642",
+    "class": "prop",
+    "triangles": 522,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 0.62,
+      "y": 1.08,
+      "z": 0.62
+    },
+    "clips": [],
+    "credit": "Fuel Drum by Polyfork (https://polyfork.dev/asset/fuel-drum-d65fa4), CC BY 4.0",
+    "bytes": 61856
+  },
+  {
+    "id": "tall-pine-tree-ab4108",
+    "title": "Tall Pine Tree",
+    "kit": "nature-forest-kit-f29d6a",
+    "class": "prop",
+    "triangles": 350,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 3.67,
+      "y": 9,
+      "z": 3.56
+    },
+    "clips": [],
+    "credit": "Tall Pine Tree by Polyfork (https://polyfork.dev/asset/tall-pine-tree-ab4108), CC BY 4.0",
+    "bytes": 41632
+  },
+  {
+    "id": "round-bush-cd2ac0",
+    "title": "Round Bush",
+    "kit": "nature-forest-kit-f29d6a",
+    "class": "prop",
+    "triangles": 573,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 1.27,
+      "y": 0.63,
+      "z": 0.87
+    },
+    "clips": [],
+    "credit": "Round Bush by Polyfork (https://polyfork.dev/asset/round-bush-cd2ac0), CC BY 4.0",
+    "bytes": 67072
+  },
+  {
+    "id": "large-boulder-a29b99",
+    "title": "Large Boulder",
+    "kit": "nature-forest-kit-f29d6a",
+    "class": "prop",
+    "triangles": 566,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 2.2,
+      "y": 0.66,
+      "z": 1.39
+    },
+    "clips": [],
+    "credit": "Large Boulder by Polyfork (https://polyfork.dev/asset/large-boulder-a29b99), CC BY 4.0",
+    "bytes": 66288
+  },
+  {
+    "id": "injector-f08bef",
+    "title": "Injector",
+    "kit": "primal-future-armory-kit-d7c368",
+    "class": "prop",
+    "triangles": 838,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 0.11,
+      "y": 0.19,
+      "z": 0.31
+    },
+    "clips": [],
+    "credit": "Injector by Polyfork (https://polyfork.dev/asset/injector-f08bef), CC BY 4.0",
+    "bytes": 101180
+  },
+  {
+    "id": "data-tablet-cbbc3e",
+    "title": "Data Tablet",
+    "kit": "primal-future-armory-kit-d7c368",
+    "class": "prop",
+    "triangles": 344,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 0.16,
+      "y": 0.22,
+      "z": 0.02
+    },
+    "clips": [],
+    "credit": "Data Tablet by Polyfork (https://polyfork.dev/asset/data-tablet-cbbc3e), CC BY 4.0",
+    "bytes": 42288
+  },
+  {
+    "id": "rifle-df1815",
+    "title": "Rifle",
+    "kit": "primal-future-armory-kit-d7c368",
+    "class": "prop",
+    "triangles": 946,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 0.14,
+      "y": 0.35,
+      "z": 1.16
+    },
+    "clips": [],
+    "credit": "Rifle by Polyfork (https://polyfork.dev/asset/rifle-df1815), CC BY 4.0",
+    "bytes": 111748
+  },
+  {
+    "id": "capture-trap-7b2ca6",
+    "title": "Capture Trap",
+    "kit": "primal-future-armory-kit-d7c368",
+    "class": "prop",
+    "triangles": 774,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 0.71,
+      "y": 0.09,
+      "z": 0.71
+    },
+    "clips": [],
+    "credit": "Capture Trap by Polyfork (https://polyfork.dev/asset/capture-trap-7b2ca6), CC BY 4.0",
+    "bytes": 91540
+  },
+  {
+    "id": "police-cruiser-a2d25e",
+    "title": "Police Cruiser",
+    "kit": "nyc-city-kit-fbca88",
+    "class": "vehicle",
+    "triangles": 2130,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 1.95,
+      "y": 1.69,
+      "z": 4.81
+    },
+    "clips": [],
+    "credit": "Police Cruiser by Polyfork (https://polyfork.dev/asset/police-cruiser-a2d25e), CC BY 4.0",
+    "bytes": 244916
+  },
+  {
+    "id": "town-car-56eeb6",
+    "title": "Town Car",
+    "kit": "nyc-city-kit-fbca88",
+    "class": "vehicle",
+    "triangles": 1770,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 1.98,
+      "y": 1.5,
+      "z": 5
+    },
+    "clips": [],
+    "credit": "Town Car by Polyfork (https://polyfork.dev/asset/town-car-56eeb6), CC BY 4.0",
+    "bytes": 204660
+  },
+  {
+    "id": "city-taxi-eefa91",
+    "title": "City Taxi",
+    "kit": "japanese-suburban-city-street-baa482",
+    "class": "vehicle",
+    "triangles": 1970,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 1.82,
+      "y": 1.69,
+      "z": 4.4
+    },
+    "clips": [],
+    "credit": "City Taxi by Polyfork (https://polyfork.dev/asset/city-taxi-eefa91), CC BY 4.0",
+    "bytes": 226528
+  },
+  {
+    "id": "pickup-truck-a34bf2",
+    "title": "Pickup Truck",
+    "kit": "roadside-americana-50d40c",
+    "class": "vehicle",
+    "triangles": 3383,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 1.9,
+      "y": 1.93,
+      "z": 4.83
+    },
+    "clips": [],
+    "credit": "Pickup Truck by Polyfork (https://polyfork.dev/asset/pickup-truck-a34bf2), CC BY 4.0",
+    "bytes": 396148
+  },
+  {
+    "id": "compact-hatchback-386417",
+    "title": "Compact Hatchback",
+    "kit": "nyc-city-kit-fbca88",
+    "class": "vehicle",
+    "triangles": 1876,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 1.97,
+      "y": 1.6,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "Compact Hatchback by Polyfork (https://polyfork.dev/asset/compact-hatchback-386417), CC BY 4.0",
+    "bytes": 216324
+  },
+  {
+    "id": "police-officer-1cc379",
+    "title": "Police Officer",
+    "kit": "nyc-city-kit-fbca88",
+    "class": "character",
+    "triangles": 3499,
+    "has_skeleton": true,
+    "size_m": {
+      "x": 1.67,
+      "y": 1.79,
+      "z": 0.37
+    },
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.5
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.33
+      },
+      {
+        "name": "Run",
+        "seconds": 0.93
+      }
+    ],
+    "credit": "Police Officer by Polyfork (https://polyfork.dev/asset/police-officer-1cc379), CC BY 4.0",
+    "bytes": 778704
+  },
+  {
+    "id": "city-commuter-52a53f",
+    "title": "City Commuter",
+    "kit": "chrome-arcology-transit-kit-87a0e1",
+    "class": "character",
+    "triangles": 3375,
+    "has_skeleton": true,
+    "size_m": {
+      "x": 1.67,
+      "y": 1.87,
+      "z": 0.65
+    },
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.5
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.33
+      },
+      {
+        "name": "Run",
+        "seconds": 0.93
+      }
+    ],
+    "credit": "City Commuter by Polyfork (https://polyfork.dev/asset/city-commuter-52a53f), CC BY 4.0",
+    "bytes": 749028
+  },
+  {
+    "id": "commuter-381e7f",
+    "title": "Commuter",
+    "kit": "nyc-city-kit-fbca88",
+    "class": "character",
+    "triangles": 3801,
+    "has_skeleton": true,
+    "size_m": {
+      "x": 2.03,
+      "y": 1.73,
+      "z": 0.49
+    },
+    "clips": [
+      {
+        "name": "Idle",
+        "seconds": 2.5
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.33
+      },
+      {
+        "name": "Run",
+        "seconds": 0.93
+      }
+    ],
+    "credit": "Commuter by Polyfork (https://polyfork.dev/asset/commuter-381e7f), CC BY 4.0",
+    "bytes": 838160
+  },
+  {
+    "id": "arched-stone-bridge-9474cf",
+    "title": "Arched Stone Bridge",
+    "kit": "three-kingdoms-settlements-a-1e817b",
+    "class": "prop",
+    "triangles": 860,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 12,
+      "y": 4.98,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "Arched Stone Bridge by Polyfork (https://polyfork.dev/asset/arched-stone-bridge-9474cf), CC BY 4.0",
+    "bytes": 99316
+  },
+  {
+    "id": "arch-gatehouse-f4391b",
+    "title": "Arch gatehouse",
+    "kit": "salvage-commons-d0be9f",
+    "class": "building",
+    "triangles": 1733,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 8,
+      "y": 6.84,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "Arch gatehouse by Polyfork (https://polyfork.dev/asset/arch-gatehouse-f4391b), CC BY 4.0",
+    "bytes": 201020
+  },
+  {
+    "id": "dock-warehouse-bf0967",
+    "title": "Dock Warehouse",
+    "kit": "pirate-cove-2ebea4",
+    "class": "building",
+    "triangles": 1430,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 6,
+      "y": 5.23,
+      "z": 8
+    },
+    "clips": [],
+    "credit": "Dock Warehouse by Polyfork (https://polyfork.dev/asset/dock-warehouse-bf0967), CC BY 4.0",
+    "bytes": 165368
+  },
+  {
+    "id": "harbour-master-s-hut-226f34",
+    "title": "Harbour Master's Hut",
+    "kit": "coast-and-boardwalk-d883fd",
+    "class": "building",
+    "triangles": 1468,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 4,
+      "y": 3.79,
+      "z": 4
+    },
+    "clips": [
+      {
+        "name": "tick",
+        "seconds": 3.2
+      }
+    ],
+    "credit": "Harbour Master's Hut by Polyfork (https://polyfork.dev/asset/harbour-master-s-hut-226f34), CC BY 4.0",
+    "bytes": 172008
+  },
+  {
+    "id": "sofa-9c0e7e",
+    "title": "Sofa",
+    "kit": "open-plan-b2ebd3",
+    "class": "prop",
+    "triangles": 480,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 2,
+      "y": 0.96,
+      "z": 1
+    },
+    "clips": [],
+    "credit": "Sofa by Polyfork (https://polyfork.dev/asset/sofa-9c0e7e), CC BY 4.0",
+    "bytes": 57624
+  },
+  {
+    "id": "side-table-2ea5c0",
+    "title": "Side Table",
+    "kit": "open-plan-b2ebd3",
+    "class": "prop",
+    "triangles": 402,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 0.49,
+      "y": 0.51,
+      "z": 0.49
+    },
+    "clips": [],
+    "credit": "Side Table by Polyfork (https://polyfork.dev/asset/side-table-2ea5c0), CC BY 4.0",
+    "bytes": 47488
+  },
+  {
+    "id": "traffic-light-b217a2",
+    "title": "Traffic Light",
+    "kit": "nyc-city-kit-fbca88",
+    "class": "prop",
+    "triangles": 714,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 2.68,
+      "y": 5.28,
+      "z": 0.72
+    },
+    "clips": [],
+    "credit": "Traffic Light by Polyfork (https://polyfork.dev/asset/traffic-light-b217a2), CC BY 4.0",
+    "bytes": 83072
+  },
+  {
+    "id": "two-storey-shophouse-183790",
+    "title": "Two-Storey Shophouse",
+    "kit": "japanese-suburban-city-street-baa482",
+    "class": "building",
+    "triangles": 1250,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 4,
+      "y": 7.65,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "Two-Storey Shophouse by Polyfork (https://polyfork.dev/asset/two-storey-shophouse-183790), CC BY 4.0",
+    "bytes": 145580
+  },
+  {
+    "id": "kenney-building-small",
+    "title": "City Small Building",
+    "kit": "Kenney Starter Kit City Builder",
+    "class": "building",
+    "triangles": 420,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 4,
+      "y": 4.2,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "City Builder Kit by Kenney (https://kenney.nl/assets/city-kit-commercial), CC0",
+    "bytes": 39660
+  },
+  {
+    "id": "kenney-garage",
+    "title": "City Garage",
+    "kit": "Kenney Starter Kit City Builder",
+    "class": "building",
+    "triangles": 280,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 4,
+      "y": 3.0,
+      "z": 4
+    },
+    "clips": [],
+    "credit": "City Builder Kit by Kenney (https://kenney.nl/assets/city-kit-suburban), CC0",
+    "bytes": 19204
+  },
+  {
+    "id": "kenney-fountain",
+    "title": "Plaza Fountain",
+    "kit": "Kenney Starter Kit City Builder",
+    "class": "prop",
+    "triangles": 340,
+    "has_skeleton": false,
+    "size_m": {
+      "x": 3.6,
+      "y": 1.8,
+      "z": 3.6
+    },
+    "clips": [],
+    "credit": "City Builder Kit by Kenney (https://kenney.nl/assets), CC0",
+    "bytes": 14076
+  }
+]

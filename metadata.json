@@ -1,0 +1,6 @@
+{
+  "name": "The Arena",
+  "description": "O Bairro: sandbox 3D de sobrevivência urbana com Gancho de Sucata, casas interativas, barcos, IA emocional emergente e missões.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
