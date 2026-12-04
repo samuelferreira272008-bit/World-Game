@@ -1,6 +1,7 @@
 import React from 'react';
 import { classifyReputationProfile } from '../game/emergentAi';
 import { ArenaPlugin, GameMode, SurvivorProfile } from '../game/types';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TitleScreenProps {
   profile: SurvivorProfile;
@@ -43,142 +44,196 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 }) => {
   const activePluginCount = plugins.filter((p) => p.enabled).length;
   const repLabel = classifyReputationProfile(profile.reputation);
+  const totalWins = profile.championWins + profile.escapeWins + profile.missionsCompleted;
+  const xpInLevel = profile.xp % 350;
+  const xpPct = Math.max(4, Math.min(100, Math.round((xpInLevel / 350) * 100)));
 
   return (
-    <div className="fixed inset-0 z-20 flex flex-col justify-between p-5 md:p-10 pointer-events-none">
-      {/* Top quiet profile / controller line over calm upper negative space */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm text-[#cfc8b8]">
-        <div className="flex flex-wrap items-center gap-2.5 font-mono-num">
-          <span>Vega · Nível {profile.level}</span>
-          <span aria-hidden="true">·</span>
-          <span className="text-[#fbbf24]">Perfil: {repLabel}</span>
-          <span aria-hidden="true">·</span>
-          <span>Vitórias {profile.championWins + profile.escapeWins + profile.missionsCompleted}</span>
+    <div className="fixed inset-0 z-20 flex flex-col justify-between pointer-events-none">
+      {/* TF2-Style Top Utility Strip */}
+      <header className="pointer-events-auto flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2 bg-[#231f1b]/95 border-b-2 border-[#5b5046] shadow-md">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono-num text-[#ece5d3]">
+          <span className="font-bold text-[#e87d2f]">O BAIRRO · TEMPORADA DE ARENA</span>
+          <span className="text-[#7c7062]" aria-hidden="true">|</span>
+          <span>Vitórias: {totalWins}</span>
           {activePluginCount > 0 && (
             <>
-              <span aria-hidden="true">·</span>
-              <span className="text-[#f59e0b]">
+              <span className="text-[#7c7062]" aria-hidden="true">|</span>
+              <span className="text-[#fbbf24]">
                 {activePluginCount} {activePluginCount === 1 ? 'Plugin Ativo' : 'Plugins Ativos'}
               </span>
             </>
           )}
         </div>
-        {gamepadName && (
-          <div className="font-mono-num text-[#38bdf8]">
-            Controle Conectado: {gamepadName}
-          </div>
-        )}
-      </div>
 
-      {/* Left-third asymmetric lockup over calm negative space */}
-      <div className="max-w-xl my-auto pointer-events-auto">
-        <div className="bg-[rgba(14,16,15,0.84)] border border-[#3a362e] p-5 md:p-7 shadow-2xl">
-          {/* Bespoke inline SVG Emblem & Title Lockup */}
-          <svg
-            viewBox="0 0 430 88"
-            className="w-full max-w-[360px] h-auto mb-3"
-            role="img"
-            aria-label="The Arena — O Bairro"
-          >
-            <polygon
-              points="18,12 42,12 52,43 42,74 18,74 8,43"
-              fill="#1c1917"
-              stroke="#d97706"
-              strokeWidth="3"
-            />
-            <polygon
-              points="30,22 39,43 30,64 21,43"
-              fill="#ef4444"
-            />
-            <text
-              x="68"
-              y="52"
-              fill="#f3efe6"
-              fontFamily="'Barlow Condensed', sans-serif"
-              fontWeight="800"
-              fontSize="48"
-              letterSpacing="2"
+        <div className="flex items-center gap-2">
+          {gamepadName && (
+            <span className="hidden sm:inline font-mono-num text-[11px] px-2 py-0.5 bg-[#1a1714] border border-[#5885a2] text-[#93c5fd]">
+              Controle: {gamepadName}
+            </span>
+          )}
+          <span className="text-[11px] font-mono-num text-[#c9bfa9]">
+            Nível {profile.level} · {repLabel}
+          </span>
+        </div>
+      </header>
+
+      {/* Main Left-Column TF2 Command Menu (Right half kept open for sunlit 3D Vega Hero Showcase) */}
+      <div className="flex-1 flex items-center px-4 sm:px-8 md:px-10 py-3 overflow-y-auto">
+        <div className="pointer-events-auto w-full max-w-[430px] flex flex-col gap-3">
+          {/* Stylized TF2-Inspired Display Title Lockup */}
+          <div className="px-1">
+            <svg
+              viewBox="0 0 460 92"
+              className="w-full max-w-[385px] h-auto drop-shadow-[0_3px_0_rgba(20,16,13,0.95)]"
+              role="img"
+              aria-label="The Arena — O Bairro"
             >
-              THE ARENA
-            </text>
-            <text
-              x="70"
-              y="74"
-              fill="#d97706"
-              fontFamily="'Plus Jakarta Sans', sans-serif"
-              fontWeight="600"
-              fontSize="12"
-              letterSpacing="1.2"
-            >
-              O BAIRRO · SOBREVIVÊNCIA 3D
-            </text>
-          </svg>
-
-          <p className="text-xs sm:text-sm text-[#d6cfc0] leading-relaxed mb-4">
-            Assuma o papel de Vega, A Catadora. Entre em casas, use objetos do bairro como distração sonora, lance o Gancho de Sucata, navegue pelo rio e enfrente sobreviventes com emoções reais.
-          </p>
-
-          {/* Mode Selector */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-5" role="radiogroup" aria-label="Modo de jogo">
-            {MODE_OPTIONS.map((mode) => {
-              const active = selectedMode === mode.id;
-              return (
-                <button
-                  key={mode.id}
-                  type="button"
-                  data-mode-option={mode.id}
-                  onClick={() => onSelectMode(mode.id)}
-                  className={`p-2.5 text-left border transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#2a2013] border-[#f59e0b] text-[#fef3c7]'
-                      : 'bg-[#171917] hover:bg-[#222522] border-[#333630] text-[#cfc8b8]'
-                  }`}
-                >
-                  <div className="text-xs font-bold text-[#fbbf24] leading-snug">{mode.label}</div>
-                  <div className="text-[11px] text-[#b7b0a0] mt-1 leading-snug">{mode.desc}</div>
-                </button>
-              );
-            })}
+              <rect x="6" y="12" width="54" height="54" rx="4" fill="#26221e" stroke="#cf6a32" strokeWidth="3.5" />
+              <circle cx="33" cy="39" r="16" fill="none" stroke="#ece5d3" strokeWidth="3" />
+              <rect x="31" y="16" width="4" height="46" fill="#26221e" />
+              <rect x="10" y="37" width="46" height="4" fill="#26221e" />
+              <circle cx="33" cy="39" r="5" fill="#cf6a32" />
+              <text
+                x="74"
+                y="50"
+                fill="#ece5d3"
+                stroke="#1c1815"
+                strokeWidth="5"
+                paintOrder="stroke fill"
+                fontFamily="var(--font-display)"
+                fontWeight="800"
+                fontSize="44"
+                letterSpacing="1.2"
+              >
+                THE ARENA
+              </text>
+              <text
+                x="75"
+                y="74"
+                fill="#e87d2f"
+                stroke="#1c1815"
+                strokeWidth="3"
+                paintOrder="stroke fill"
+                fontFamily="var(--font-body)"
+                fontWeight="700"
+                fontSize="12"
+                letterSpacing="1.1"
+              >
+                O BAIRRO · SOBREVIVÊNCIA 3D
+              </text>
+            </svg>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          {/* TF2 Profile & Rank Card */}
+          <div className="tf2-panel p-3.5 flex items-center gap-3.5">
+            <svg viewBox="0 0 56 56" className="w-12 h-12 shrink-0" aria-hidden="true">
+              <circle cx="28" cy="28" r="24" fill="#1a1714" stroke="#85a6bd" strokeWidth="3" />
+              <circle cx="28" cy="28" r="18" fill="#5885a2" />
+              <path d="M28 11 L32 23 L45 23 L34 31 L38 43 L28 35 L18 43 L22 31 L11 23 L24 23 Z" fill="#ece5d3" />
+            </svg>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="font-display font-bold text-xl tracking-wide text-[#ece5d3] truncate">
+                  VEGA, A CATADORA
+                </span>
+                <span className="font-mono-num text-xs font-bold text-[#e87d2f] shrink-0">
+                  NV. {profile.level}
+                </span>
+              </div>
+              <div className="text-[11px] text-[#c9bfa9] mb-1.5 flex items-center justify-between">
+                <span>Perfil: <strong className="text-[#93c5fd]">{repLabel}</strong></span>
+                <span className="font-mono-num">{xpInLevel}/350 XP</span>
+              </div>
+              <div className="h-2 tf2-inset overflow-hidden">
+                <div className="h-full bg-[#689a49]" style={{ width: `${xpPct}%` }} />
+              </div>
+            </div>
+          </div>
+
+          {/* Mode Selection & Primary Green CTA Panel */}
+          <div className="tf2-panel p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#4d453c] pb-2">
+              <span className="font-display font-bold text-base tracking-wider uppercase text-[#ece5d3]">
+                Selecionar Modo de Jogo
+              </span>
+              <span className="text-[11px] font-mono-num text-[#c9bfa9]">6 Zonas</span>
+            </div>
+
+            <div className="space-y-1.5" role="radiogroup" aria-label="Modo de jogo">
+              {MODE_OPTIONS.map((mode) => {
+                const active = selectedMode === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    data-mode-option={mode.id}
+                    onClick={() => onSelectMode(mode.id)}
+                    className={`w-full p-2.5 text-left border-2 transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#362c22] border-[#cf6a32] text-[#ece5d3]'
+                        : 'bg-[#1a1714] hover:bg-[#2d2722] border-[#4d453c] text-[#c9bfa9]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`text-xs font-bold ${active ? 'text-[#f4a261]' : 'text-[#ece5d3]'}`}>
+                        {mode.label}
+                      </span>
+                      {active && (
+                        <span className="text-[10px] font-mono-num font-bold uppercase text-[#88b566]">
+                          Ativo
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-[#b8ae9b] mt-0.5 leading-snug">{mode.desc}</div>
+                  </button>
+                );
+              })}
+            </div>
+
             <button
               type="button"
               data-start="true"
               onClick={onStart}
-              className="px-6 py-3 bg-[#d97706] hover:bg-[#f59e0b] text-[#111210] font-display font-bold text-xl tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+              className="w-full py-3 px-5 tf2-btn-olive font-display font-extrabold text-2xl tracking-wider uppercase transition-colors cursor-pointer"
             >
               Entrar no Bairro
-            </button>
-            <button
-              type="button"
-              data-open-hub="true"
-              onClick={onOpenHub}
-              className="px-4 py-3 bg-[#1d201d] hover:bg-[#2a2e2a] border border-[#3f443d] text-[#f3efe6] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Hub &amp; Habilidades
-            </button>
-            <button
-              type="button"
-              data-open-controls="true"
-              onClick={onOpenControls}
-              className="px-4 py-3 bg-[#1d201d] hover:bg-[#2a2e2a] border border-[#3f443d] text-[#f3efe6] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
-            >
-              Controles
             </button>
           </div>
         </div>
       </div>
 
-      {/* Single flat control hint line */}
-      <div className="text-center text-xs md:text-sm text-[#cfc8b8]/90 text-stroke-dark truncate">
-        <span className="hidden sm:inline">
-          WASD Mover · Mouse Mirar/Atirar · Q Gancho de Sucata (Z Modo) · E Interagir/Veículos/Barco · H Lata · B Câmara · Esc Pausar
-        </span>
-        <span className="sm:hidden">
-          Joystick Duplo + Gancho Touch + Pedais de Carro/Barco + Controle Bluetooth
-        </span>
-      </div>
+      {/* TF2-Style Bottom Action Tray (Hub, Controls & Hint) */}
+      <footer className="pointer-events-auto flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#231f1b]/95 border-t-2 border-[#5b5046]">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            data-open-hub="true"
+            onClick={onOpenHub}
+            className="px-4 py-2 tf2-btn-taupe font-display font-bold text-base tracking-wide uppercase transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Hub &amp; Habilidades
+          </button>
+          <button
+            type="button"
+            data-open-controls="true"
+            onClick={onOpenControls}
+            className="px-4 py-2 tf2-btn-taupe font-display font-bold text-base tracking-wide uppercase transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Controles
+          </button>
+          <PWAInstallButton />
+        </div>
+
+        <div className="text-[11px] sm:text-xs text-[#d6cebc] truncate">
+          <span className="hidden md:inline">
+            WASD Mover · Mouse Mirar/Atirar · Q Gancho (Z Modo) · E Interagir/Carros/Barco · H Lata · B Câmara · Esc Pausar
+          </span>
+          <span className="md:hidden">
+            Joystick Duplo + Gancho Touch + Pedais + Controle Bluetooth
+          </span>
+        </div>
+      </footer>
     </div>
   );
 };

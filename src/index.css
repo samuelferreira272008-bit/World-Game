@@ -2,9 +2,9 @@
 
 @layer base {
   :root {
-    --font-display: 'Barlow Condensed', system-ui, sans-serif;
-    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Barlow Condensed', 'Oswald', 'Liberation Sans Narrow', 'Arial Narrow', 'DejaVu Sans Condensed', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Inter', 'Ubuntu', 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Ubuntu Mono', 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, monospace;
   }
 
   html,
@@ -16,8 +16,8 @@
     padding: 0;
     overflow: hidden;
     font-family: var(--font-body);
-    background-color: #0e100f;
-    color: #f3efe6;
+    background-color: #1c1916;
+    color: #ece5d3;
     touch-action: none;
   }
 }
@@ -33,8 +33,68 @@
 
 .text-stroke-dark {
   paint-order: stroke fill;
-  -webkit-text-stroke: 3px rgba(10, 12, 11, 0.88);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  -webkit-text-stroke: 3px rgba(24, 20, 17, 0.9);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
+}
+
+.tf2-panel {
+  background-color: rgba(38, 34, 30, 0.94);
+  border: 2px solid #7c7062;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 224, 0.08),
+    0 8px 22px rgba(0, 0, 0, 0.48);
+}
+
+.tf2-inset {
+  background-color: rgba(25, 22, 19, 0.92);
+  border: 1px solid #4d453c;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+
+.tf2-hud-plaque {
+  background-color: rgba(38, 34, 30, 0.91);
+  border: 2px solid #7c7062;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 224, 0.09),
+    0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
+.tf2-btn-olive {
+  background-color: #58853c;
+  border: 2px solid #88b566;
+  color: #f6f2e9;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.tf2-btn-olive:hover {
+  background-color: #689a49;
+}
+
+.tf2-btn-amber {
+  background-color: #cf6a32;
+  border: 2px solid #f09e66;
+  color: #191512;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.tf2-btn-amber:hover {
+  background-color: #e47b3f;
+}
+
+.tf2-btn-taupe {
+  background-color: #6c6155;
+  border: 2px solid #a19383;
+  color: #ece5d3;
+}
+.tf2-btn-taupe:hover {
+  background-color: #7d7164;
+}
+
+.tf2-btn-red {
+  background-color: #9f3632;
+  border: 2px solid #d66863;
+  color: #f8f4ec;
+}
+.tf2-btn-red:hover {
+  background-color: #b7413c;
 }
 
 .high-contrast-hud {
@@ -45,6 +105,6 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #fbbf24;
+  outline: 2px solid #e87d2f;
   outline-offset: 2px;
 }

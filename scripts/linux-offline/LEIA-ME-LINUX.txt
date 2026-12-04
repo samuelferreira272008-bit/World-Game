@@ -1,0 +1,26 @@
+THE ARENA — O BAIRRO 3D (PACOTE OFFLINE PARA LINUX)
+======================================================
+
+Esta pasta contém o jogo completo pronto para rodar 100% OFFLINE
+no Linux, sem precisar instalar Node.js, npm ou qualquer pacote!
+
+COMO JOGAR OFFLINE (PASSO A PASSO):
+------------------------------------
+1. Copie esta pasta inteira ("dist") para qualquer lugar do seu PC Linux.
+2. Abra o terminal na pasta (ou dê permissão de execução uma única vez):
+     chmod +x jogar-offline.sh
+     ./jogar-offline.sh
+3. O script inicia um servidor local leve usando Python 3 (nativo no Linux)
+   e abre o navegador automaticamente em http://127.0.0.1:4173/.
+
+POR QUE NÃO ABRIR O index.html DIRETO (file://)?
+------------------------------------------------
+Os navegadores bloqueiam módulos ES e o carregamento de modelos 3D (.glb/.gltf)
+quando o arquivo é aberto via "file://". O script jogar-offline.sh resolve
+isso localmente em milissegundos sem precisar de internet ou npm.
+
+ATALHO NATIVO (MODO APP / PWA):
+-------------------------------
+Ao abrir no Chrome, Chromium, Brave ou Edge, clique no botão
+"Instalar App Offline" dentro do menu inicial para fixar o jogo como
+um aplicativo independente no menu do seu sistema Linux.

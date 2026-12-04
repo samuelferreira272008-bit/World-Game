@@ -39,12 +39,16 @@ import {
   createCampfireMesh,
   createCharacterRig,
   createCityLandmarkMesh,
+  createCloudClusterMesh,
   createCrateMesh,
   createEnterableHouse,
   createExtractionTower,
+  createFenceSegmentMesh,
   createGanchoBeamMesh,
   createGeneratorMesh,
+  createParkBenchMesh,
   createPickupVisual,
+  createStreetLampMesh,
   createTrapVisual,
   createTreeMesh,
   createVehicleMesh,
@@ -56,7 +60,7 @@ import {
 } from './models';
 import { ArenaPhysicsWorld } from './physicsWorld';
 import { MergedPluginRules, mergeEnabledPlugins } from './plugins';
-import { PolyforkAssetLibrary, PolyforkSlot } from './polyforkAssets';
+import { PolyforkAssetLibrary, PolyforkSlot, getCharacterSlotForRole } from './polyforkAssets';
 import {
   MERCHANT_VOICE_LINES,
   VEHICLE_SPECS,
@@ -106,6 +110,7 @@ import {
   MinimapBlip,
   MissionChoicePrompt,
   MissionRoute,
+  ModelPackId,
   PlayerControlMode,
   ReputationState,
   RunSummary,
@@ -341,6 +346,7 @@ export class ArenaEngine {
   private vehicles: VehicleEntity[] = [];
   private missionBeaconMesh: THREE.Mesh | null = null;
   private olhoRings: THREE.Mesh[] = [];
+  private clouds: Array<{ mesh: THREE.Group; speed: number }> = [];
 
   // Pools
   private particleMesh!: THREE.InstancedMesh;
@@ -379,6 +385,7 @@ export class ArenaEngine {
   private profile!: SurvivorProfile;
   private accessibility!: AccessibilitySettings;
   private pluginRules!: MergedPluginRules;
+  private modelPack: ModelPackId = 'polyfork';
 
   // Player state
   private playerX = -6;
@@ -473,6 +480,7 @@ export class ArenaEngine {
     this.accessibility = accessibility;
     this.assistedAim = accessibility.assistedAim;
     this.cameraMode = accessibility.cameraMode ?? 'tps';
+    this.modelPack = accessibility.modelPack ?? 'polyfork';
     this.pluginRules = mergeEnabledPlugins(plugins);
 
     const w = container.clientWidth || window.innerWidth;
@@ -522,7 +530,7 @@ export class ArenaEngine {
         });
         this.renderer.outputColorSpace = THREE.SRGBColorSpace;
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        this.renderer.toneMappingExposure = 1.14;
+        this.renderer.toneMappingExposure = 1.08;
         this.renderer.setPixelRatio(this.isSoftwareGl || this.isLowEndMobile ? 1 : Math.min(window.devicePixelRatio, 2));
         this.renderer.shadowMap.enabled = !this.isSoftwareGl && !this.isLowEndMobile;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -548,11 +556,11 @@ export class ArenaEngine {
     container.appendChild(this.canvasEl);
 
     this.scene = new THREE.Scene();
-    const fogHex = this.pluginRules.fogTint || '#1e2421';
+    const fogHex = this.pluginRules.fogTint || '#9fd4f7';
     this.scene.background = new THREE.Color(fogHex);
-    this.scene.fog = new THREE.FogExp2(fogHex, 0.0072);
+    this.scene.fog = new THREE.FogExp2(fogHex, 0.0044);
 
-    if (this.renderer && !this.isLowEndMobile && !this.isSoftwareGl) {
+    if (this.renderer && !this.isLowEndMobile) {
       try {
         const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
         this.scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -586,6 +594,11 @@ export class ArenaEngine {
       void this.polyforkLib.preloadAll(castShadow, () => {
         if (!this.disposed) this.upgradeSceneWithPolyfork();
       });
+      if (this.modelPack === 'kaykit') {
+        void this.polyforkLib.preloadCharacterPack('kaykit', castShadow, () => {
+          if (!this.disposed) this.upgradeSceneWithPolyfork();
+        });
+      }
     }
 
     if (this.renderer && !this.isSoftwareGl && !this.isLowEndMobile) {
@@ -604,18 +617,28 @@ export class ArenaEngine {
     if (this.towerHandle && !this.towerHandle.isPolyfork) {
       upgradeExtractionTowerWithPolyfork(this.towerHandle, this.polyforkLib, castShadow);
     }
-    if (this.playerRig && !this.playerRig.isPolyfork) {
+    const desiredPlayerSlot = getCharacterSlotForRole('player', this.modelPack);
+    if (this.playerRig && (!this.playerRig.isPolyfork || this.playerRig.loadedSlot !== desiredPlayerSlot)) {
       upgradeCharacterRigWithPolyfork(
         this.playerRig,
         'player',
         this.polyforkLib,
         castShadow,
         this.profile.selectedSkin,
+        this.modelPack,
       );
     }
     for (const bot of this.bots) {
-      if (!bot.rig.isPolyfork) {
-        upgradeCharacterRigWithPolyfork(bot.rig, bot.archetype, this.polyforkLib, castShadow);
+      const desiredBotSlot = getCharacterSlotForRole(bot.archetype, this.modelPack);
+      if (!bot.rig.isPolyfork || bot.rig.loadedSlot !== desiredBotSlot) {
+        upgradeCharacterRigWithPolyfork(
+          bot.rig,
+          bot.archetype,
+          this.polyforkLib,
+          castShadow,
+          'sucateira',
+          this.modelPack,
+        );
       }
     }
     for (let i = this.pendingPropUpgrades.length - 1; i >= 0; i--) {
@@ -631,10 +654,10 @@ export class ArenaEngine {
   }
 
   private setupLighting() {
-    this.hemiLight = new THREE.HemisphereLight(0xb8d4e3, 0x3b352a, 0.8);
+    this.hemiLight = new THREE.HemisphereLight(0xcbe8ff, 0x7ca658, 1.05);
     this.scene.add(this.hemiLight);
 
-    this.keyLight = new THREE.DirectionalLight(0xffedd5, 1.55);
+    this.keyLight = new THREE.DirectionalLight(0xfff4dd, 1.82);
     this.keyLight.position.set(38, 56, 30);
     this.keyLight.castShadow = !this.isSoftwareGl && !this.isLowEndMobile;
     this.keyLight.shadow.mapSize.set(1024, 1024);
@@ -709,26 +732,39 @@ export class ArenaEngine {
   }
 
   public updateSettings(accessibility: AccessibilitySettings) {
+    const nextPack = accessibility.modelPack ?? 'polyfork';
+    const packChanged = nextPack !== this.modelPack;
     this.accessibility = accessibility;
     this.assistedAim = accessibility.assistedAim;
     this.cameraMode = accessibility.cameraMode ?? this.cameraMode;
+    this.modelPack = nextPack;
     this.input.configure(accessibility);
     arenaAudio.setMuted(accessibility.muted);
     arenaAudio.setVolumes(accessibility.masterVolume ?? 0.75, accessibility.sfxVolume ?? 0.85);
+    if (packChanged && this.renderer) {
+      const castShadow = !this.isSoftwareGl && !this.isLowEndMobile;
+      void this.polyforkLib.preloadCharacterPack(nextPack, castShadow, () => {
+        if (!this.disposed) this.upgradeSceneWithPolyfork();
+      });
+      this.upgradeSceneWithPolyfork();
+    }
     this.pushHud(true);
   }
 
   public setState(state: GameState) {
     this.gameState = state;
     document.body.dataset.state = state;
-    const showPlayer = state !== 'title' && this.playerMode !== 'driving' && this.playerMode !== 'boating';
+    const showPlayer = this.playerMode !== 'driving' && this.playerMode !== 'boating';
     if (this.playerRig) this.playerRig.root.visible = showPlayer;
-    if (this.aimReticle) this.aimReticle.visible = state !== 'title';
+    if (this.aimReticle) this.aimReticle.visible = state === 'playing';
     if (state !== 'playing') {
       this.input.clearHeld();
     }
     if (state === 'playing') {
       arenaAudio.unlock();
+      this.updateCamera(1);
+    } else if (state === 'title') {
+      this.updateAtmosphere(12.5, false);
     }
   }
 
@@ -834,6 +870,7 @@ export class ArenaEngine {
     this.buildPlayer();
     this.spawnPropsAndLoot();
     this.spawnBots();
+    this.updateAtmosphere(12.5, false);
     this.pushHud(true);
   }
 
@@ -873,6 +910,7 @@ export class ArenaEngine {
     this.towerHandle = null;
     this.missionBeaconMesh = null;
     this.olhoRings = [];
+    this.clouds = [];
     for (const m of this.grenadeMeshes.values()) {
       this.scene.remove(m);
       this.disposeObjectTreeSafe(m);
@@ -929,7 +967,7 @@ export class ArenaEngine {
 
     const industrialPad = new THREE.Mesh(
       new THREE.PlaneGeometry(58, 56),
-      new THREE.MeshStandardMaterial({ color: 0x7a7d80, map: this.textures.concreteAlbedo, roughness: 0.88 }),
+      new THREE.MeshStandardMaterial({ color: 0xd6d1c4, map: this.textures.concreteAlbedo, roughness: 0.82 }),
     );
     industrialPad.rotation.x = -Math.PI / 2;
     industrialPad.position.set(56, 0.014, 2);
@@ -938,7 +976,7 @@ export class ArenaEngine {
 
     const mataPatch = new THREE.Mesh(
       new THREE.PlaneGeometry(76, 72),
-      new THREE.MeshStandardMaterial({ color: 0x263f24, roughness: 0.95 }),
+      new THREE.MeshStandardMaterial({ color: 0x4d8a3d, roughness: 0.92 }),
     );
     mataPatch.rotation.x = -Math.PI / 2;
     mataPatch.position.set(-56, 0.012, -62);
@@ -985,10 +1023,10 @@ export class ArenaEngine {
 
     // 4. Rio / Lago (Southern Zone z > 42), Ponte de Pedra (0, 56) & Ilha do Leste (62, 68)
     const waterMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
+      color: 0x7dd3fc,
       map: this.textures.waterSurface,
-      roughness: 0.2,
-      metalness: 0.34,
+      roughness: 0.24,
+      metalness: 0.16,
     });
     const riverLakeMesh = new THREE.Mesh(new THREE.PlaneGeometry(216, 66), waterMat);
     riverLakeMesh.rotation.x = -Math.PI / 2;
@@ -998,7 +1036,7 @@ export class ArenaEngine {
     // Shoreline beach edge
     const shore = new THREE.Mesh(
       new THREE.PlaneGeometry(216, 6),
-      new THREE.MeshStandardMaterial({ color: 0xa69474, roughness: 0.92 }),
+      new THREE.MeshStandardMaterial({ color: 0xe2ca92, roughness: 0.88 }),
     );
     shore.rotation.x = -Math.PI / 2;
     shore.position.set(0, 0.014, 41);
@@ -1007,7 +1045,7 @@ export class ArenaEngine {
     // Ilha do Leste (62, 68) — raised dry island in the lake
     const islandMesh = new THREE.Mesh(
       new THREE.BoxGeometry(24, 0.25, 20),
-      new THREE.MeshStandardMaterial({ color: 0xa69474, map: this.textures.groundAlbedo, roughness: 0.9 }),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, map: this.textures.groundAlbedo, roughness: 0.88 }),
     );
     islandMesh.position.set(62, 0.08, 68);
     islandMesh.receiveShadow = true;
@@ -1046,7 +1084,7 @@ export class ArenaEngine {
 
     const pierDeck = new THREE.Mesh(
       new THREE.BoxGeometry(4.2, 0.24, 10),
-      new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 }),
+      new THREE.MeshStandardMaterial({ color: 0xa46834, roughness: 0.8 }),
     );
     pierDeck.position.set(26, 0.12, 46);
     this.worldGroup.add(pierDeck);
@@ -1067,12 +1105,20 @@ export class ArenaEngine {
       this.sectorPlanes.push(plane);
     }
 
-    // 6. Central Plaza Fountain (0, 2) + Bairro Velho Portal (10, -64) + Northern Red Tower (10, -82)
-    const fountain = createCityLandmarkMesh('kenney_fountain', { x: 4.8, y: 2.2, z: 4.8 }, 0x94a3b8, this.polyforkLib, castShadow);
-    fountain.group.position.set(0, 0, 2);
+    // 6. Central Plaza Fountain (0, 2) on Stone Roundabout + Bairro Velho Portal (10, -64) + Northern Red Tower (10, -82)
+    const roundabout = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.6, 5.0, 0.26, 24),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, map: this.textures.plazaStone, roughness: 0.8 }),
+    );
+    roundabout.position.set(0, 0.13, 2);
+    roundabout.receiveShadow = true;
+    this.worldGroup.add(roundabout);
+
+    const fountain = createCityLandmarkMesh('kenney_fountain', { x: 6.2, y: 2.8, z: 6.2 }, 0x94a3b8, this.polyforkLib, castShadow);
+    fountain.group.position.set(0, 0.24, 2);
     this.worldGroup.add(fountain.group);
     if (!fountain.upgraded) this.pendingPropUpgrades.push(fountain);
-    this.physics.addStaticBox(0, 1.0, 2, 4.5, 2.0, 4.5);
+    this.physics.addStaticBox(0, 1.0, 2, 5.2, 2.0, 5.2);
     this.worldProps.push({
       id: 'prop-fountain',
       kind: 'fountain',
@@ -1113,6 +1159,7 @@ export class ArenaEngine {
       { slot: 'kenney_building', x: 14, z: -12, sx: 7.0, sy: 6.8, sz: 7.0, rotY: Math.PI, color: 0x78716c },
       { slot: 'kenney_garage', x: 48, z: 18, sx: 7.5, sy: 4.8, sz: 7.5, rotY: -Math.PI / 2, color: 0x64748b },
       { slot: 'dock_warehouse', x: 54, z: -22, sx: 9.0, sy: 6.5, sz: 10.5, rotY: 0, color: 0x7c2d12 },
+      { slot: 'kaykit_watertower', x: 64, z: 12, sx: 4.2, sy: 7.2, sz: 4.2, rotY: 0.25, color: 0x64748b },
       { slot: 'bunker_timber', x: -64, z: -46, sx: 6.5, sy: 3.2, sz: 4.5, rotY: 0.4, color: 0x78350f },
       { slot: 'bunker_concrete', x: 18, z: -38, sx: 6.5, sy: 2.8, sz: 4.0, rotY: 0, color: 0x6b7280 },
     ];
@@ -1215,8 +1262,8 @@ export class ArenaEngine {
         w: 10,
         d: 9,
         h: 3.5,
-        wallColor: 0xd9a74a,
-        roofColor: 0x7c2d12,
+        wallColor: 0xf3cc66,
+        roofColor: 0xc2410c,
         doorSide: 'east',
         isSafehouse: true,
       },
@@ -1228,8 +1275,8 @@ export class ArenaEngine {
         w: 9.5,
         d: 8.5,
         h: 3.4,
-        wallColor: 0x9ca3af,
-        roofColor: 0x1e3a5f,
+        wallColor: 0xe5e0d5,
+        roofColor: 0x3b6998,
         doorSide: 'south',
         isSafehouse: false,
       },
@@ -1241,8 +1288,8 @@ export class ArenaEngine {
         w: 9.5,
         d: 8,
         h: 3.4,
-        wallColor: 0xa89f91,
-        roofColor: 0x3f3f46,
+        wallColor: 0xd8c3a5,
+        roofColor: 0x4b5563,
         doorSide: 'north',
         isSafehouse: false,
       },
@@ -1254,7 +1301,7 @@ export class ArenaEngine {
         w: 10.5,
         d: 9,
         h: 3.6,
-        wallColor: 0x8b949e,
+        wallColor: 0xa8c5d1,
         roofColor: 0x0f766e,
         doorSide: 'south',
         isSafehouse: true,
@@ -1441,6 +1488,69 @@ export class ArenaEngine {
       this.worldGroup.add(ring);
       this.olhoRings.push(ring);
     }
+
+    // 14. Stylized Urban Details: Praça Benches, Avenue Street Lamps, Residential Fences & Clouds
+    const benchSpots: Array<[number, number, number]> = [
+      [-7.5, -5.0, Math.PI * 0.25],
+      [7.5, -5.0, -Math.PI * 0.25],
+      [-7.5, 9.0, Math.PI * 0.75],
+      [7.5, 9.0, -Math.PI * 0.75],
+    ];
+    for (const [bx, bz, ry] of benchSpots) {
+      const benchHandle = createParkBenchMesh(this.polyforkLib, castShadow);
+      benchHandle.group.position.set(bx, 0, bz);
+      benchHandle.group.rotation.y = ry;
+      this.worldGroup.add(benchHandle.group);
+      if (!benchHandle.upgraded) this.pendingPropUpgrades.push(benchHandle);
+    }
+
+    const lampSpots: Array<[number, number, number]> = [
+      [-15, -3.5, Math.PI / 2],
+      [15, 7.5, -Math.PI / 2],
+      [-33, -3.5, Math.PI / 2],
+      [33, 7.5, -Math.PI / 2],
+      [-5.5, -24, 0],
+      [5.5, -42, Math.PI],
+      [-5.5, 24, 0],
+      [-38, 22, -Math.PI / 2],
+    ];
+    for (const [lx, lz, ry] of lampSpots) {
+      const lampHandle = createStreetLampMesh(this.polyforkLib, castShadow);
+      lampHandle.group.position.set(lx, 0, lz);
+      lampHandle.group.rotation.y = ry;
+      this.worldGroup.add(lampHandle.group);
+      if (!lampHandle.upgraded) this.pendingPropUpgrades.push(lampHandle);
+    }
+
+    const fenceSpots: Array<[number, number, number]> = [
+      [-59, 11.5, 0],
+      [-49, 24.5, 0],
+      [-34, 24.5, Math.PI / 2],
+      [-11, -51, 0],
+    ];
+    for (const [fx, fz, ry] of fenceSpots) {
+      const fence = createFenceSegmentMesh(4.2, castShadow);
+      fence.position.set(fx, 0, fz);
+      fence.rotation.y = ry;
+      this.worldGroup.add(fence);
+    }
+
+    const cloudSpawns: Array<[number, number, number, number, number]> = [
+      [-64, 25, -92, 1.35, 1.05],
+      [-14, 28, -108, 1.55, 0.85],
+      [36, 26, -86, 1.28, 1.15],
+      [78, 29, -32, 1.45, 0.95],
+      [-82, 24, -18, 1.3, 1.0],
+      [18, 30, 56, 1.5, 0.9],
+    ];
+    for (const [cx, cy, cz, scale, speed] of cloudSpawns) {
+      const cloudHandle = createCloudClusterMesh(this.polyforkLib);
+      cloudHandle.group.position.set(cx, cy, cz);
+      cloudHandle.group.scale.setScalar(scale);
+      this.worldGroup.add(cloudHandle.group);
+      if (!cloudHandle.upgraded) this.pendingPropUpgrades.push(cloudHandle);
+      this.clouds.push({ mesh: cloudHandle.group, speed });
+    }
   }
 
   private buildVehicles() {
@@ -1487,7 +1597,14 @@ export class ArenaEngine {
 
   private buildPlayer() {
     const castShadow = !this.isSoftwareGl && !this.isLowEndMobile;
-    this.playerRig = createCharacterRig('player', this.textures, this.polyforkLib, castShadow, this.profile.selectedSkin);
+    this.playerRig = createCharacterRig(
+      'player',
+      this.textures,
+      this.polyforkLib,
+      castShadow,
+      this.profile.selectedSkin,
+      this.modelPack,
+    );
     applyVegaSkinColors(this.playerRig, this.profile.selectedSkin);
     this.playerRig.root.position.set(this.playerX, 0, this.playerZ);
     this.worldGroup.add(this.playerRig.root);
@@ -1499,18 +1616,18 @@ export class ArenaEngine {
 
     this.aimReticle = new THREE.Group();
     const ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.9, 1.1, 24),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false }),
+      new THREE.RingGeometry(0.72, 0.88, 24),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false }),
     );
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.05;
 
     this.aimConeMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.22, 9.0),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false }),
+      new THREE.PlaneGeometry(0.11, 3.6),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false }),
     );
     this.aimConeMesh.rotation.x = -Math.PI / 2;
-    this.aimConeMesh.position.set(0, 0.04, 4.9);
+    this.aimConeMesh.position.set(0, 0.04, 2.5);
 
     this.aimReticle.add(ring, this.aimConeMesh);
     this.worldGroup.add(this.aimReticle);
@@ -1670,7 +1787,14 @@ export class ArenaEngine {
     castShadow: boolean,
     isGuard: boolean,
   ): ActorEntity {
-    const rig = createCharacterRig(archetype, this.textures, this.polyforkLib, castShadow);
+    const rig = createCharacterRig(
+      archetype,
+      this.textures,
+      this.polyforkLib,
+      castShadow,
+      'sucateira',
+      this.modelPack,
+    );
     rig.root.position.set(x, 0, z);
     this.worldGroup.add(rig.root);
 
@@ -1768,25 +1892,25 @@ export class ArenaEngine {
     const camX = this.gameState === 'title' ? Math.sin(this.titleOrbitAngle) * 14 : this.playerX;
     const camZ = this.gameState === 'title' ? Math.cos(this.titleOrbitAngle) * 14 : this.playerZ;
 
-    ctx.fillStyle = '#313d2b';
+    ctx.fillStyle = '#69a84f';
     ctx.fillRect(0, 0, w, h);
 
     ctx.save();
     ctx.translate(w / 2 - camX * scale, h / 2 - camZ * scale);
 
     // River / Lake & Island
-    ctx.fillStyle = '#1b5f7a';
+    ctx.fillStyle = '#2694c4';
     ctx.fillRect(-108 * scale, 42 * scale, 216 * scale, 66 * scale);
-    ctx.fillStyle = '#a69474';
+    ctx.fillStyle = '#7bb861';
     ctx.fillRect(50 * scale, 58 * scale, 24 * scale, 20 * scale);
-    ctx.fillStyle = '#8b8270';
+    ctx.fillStyle = '#cfc4ae';
     ctx.fillRect(-6 * scale, 40 * scale, 12 * scale, 34 * scale);
 
     // Plaza & Roads
-    ctx.fillStyle = '#25282c';
+    ctx.fillStyle = '#484e57';
     ctx.fillRect(-80 * scale, -2.3 * scale, 160 * scale, 8.6 * scale);
     ctx.fillRect(-4.3 * scale, -83 * scale, 8.6 * scale, 134 * scale);
-    ctx.fillStyle = '#9b917d';
+    ctx.fillStyle = '#cfc4ae';
     ctx.fillRect(-21 * scale, -19 * scale, 42 * scale, 42 * scale);
 
     for (const b of this.buildings) {
@@ -1885,14 +2009,22 @@ export class ArenaEngine {
       this.towerRadar.rotation.y += dt * (this.generatorOnline ? 0.75 : 0.15);
     }
     this.textures.waterSurface.offset.y = (this.textures.waterSurface.offset.y + dt * 0.08) % 1;
+    for (const c of this.clouds) {
+      c.mesh.position.x += c.speed * dt;
+      if (c.mesh.position.x > 135) c.mesh.position.x = -135;
+    }
 
     if (this.gameState === 'title') {
-      this.titleOrbitAngle += dt * 0.13;
-      const r = 46;
-      this.camera.position.set(Math.sin(this.titleOrbitAngle) * r, 21, Math.cos(this.titleOrbitAngle) * r);
-      this.camera.lookAt(0, 2.5, -10);
+      this.titleOrbitAngle += dt * 0.22;
+      const swayX = Math.sin(this.titleOrbitAngle) * 0.75;
+      const swayZ = Math.cos(this.titleOrbitAngle * 0.7) * 0.5;
+      this.camera.position.set(-8.2 + swayX, 2.05, 20.5 + swayZ);
+      this.camera.lookAt(-7.6, 1.35, 13.0);
       this.animatePickups(dt);
       if (this.playerRig) {
+        this.playerRig.root.visible = true;
+        this.playerRig.root.position.set(this.playerX, 0, this.playerZ);
+        this.playerRig.bodyGroup.rotation.y = -0.32 + Math.sin(this.titleOrbitAngle * 0.6) * 0.08;
         updateCharacterAnimation(this.playerRig, 0, 0, dt, 0);
       }
       for (const b of this.bots) {
@@ -3888,21 +4020,40 @@ export class ArenaEngine {
     const sunAngle = ((hour - 6) / 24) * Math.PI * 2;
     const sunHeight = Math.sin(sunAngle);
     const dayFactor = THREE.MathUtils.clamp((sunHeight + 0.25) / 1.1, 0.1, 1.0);
-    const stormPenalty = this.activeEvent === 'storm' ? 0.65 : 1.0;
+    const stormPenalty = this.activeEvent === 'storm' ? 0.68 : 1.0;
 
-    this.keyLight.intensity = (0.45 + dayFactor * 1.35) * stormPenalty;
-    this.keyLight.color.setRGB(1.0, 0.8 + dayFactor * 0.18, 0.64 + dayFactor * 0.34);
-    this.hemiLight.intensity = 0.42 + dayFactor * 0.45;
+    this.keyLight.intensity = (0.55 + dayFactor * 1.38) * stormPenalty;
+    this.keyLight.color.setRGB(1.0, 0.86 + dayFactor * 0.12, 0.72 + dayFactor * 0.25);
+    this.hemiLight.intensity = (0.48 + dayFactor * 0.62) * stormPenalty;
     this.playerFlashlight.intensity = this.lightsOn || isNight || this.activeEvent === 'storm' ? 4.5 : 0;
 
     if (!this.pluginRules.fogTint) {
-      const bgR = 0.06 + dayFactor * 0.1;
-      const bgG = 0.08 + dayFactor * 0.12;
-      const bgB = 0.09 + dayFactor * 0.1;
+      let bgR = 0.08;
+      let bgG = 0.12;
+      let bgB = 0.22;
+      if (this.activeEvent === 'storm') {
+        bgR = 0.34;
+        bgG = 0.42;
+        bgB = 0.5;
+      } else if (dayFactor >= 0.45) {
+        const t = (dayFactor - 0.45) / 0.55;
+        bgR = THREE.MathUtils.lerp(0.56, 0.50, t);
+        bgG = THREE.MathUtils.lerp(0.80, 0.80, t);
+        bgB = THREE.MathUtils.lerp(0.96, 0.97, t);
+      } else if (dayFactor >= 0.22) {
+        const t = (dayFactor - 0.22) / 0.23;
+        bgR = THREE.MathUtils.lerp(0.14, 0.74, t);
+        bgG = THREE.MathUtils.lerp(0.18, 0.64, t);
+        bgB = THREE.MathUtils.lerp(0.30, 0.60, t);
+      }
       (this.scene.background as THREE.Color).setRGB(bgR, bgG, bgB);
       if (this.scene.fog instanceof THREE.FogExp2) {
-        this.scene.fog.color.setRGB(bgR, bgG, bgB);
-        this.scene.fog.density = this.activeEvent === 'storm' ? 0.015 : isNight ? 0.011 : 0.0068;
+        this.scene.fog.color.setRGB(
+          Math.min(1, bgR + 0.08),
+          Math.min(1, bgG + 0.06),
+          Math.min(1, bgB + 0.04),
+        );
+        this.scene.fog.density = this.activeEvent === 'storm' ? 0.013 : isNight ? 0.0088 : 0.0042;
       }
     }
   }

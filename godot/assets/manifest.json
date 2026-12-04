@@ -1,0 +1,1013 @@
+{
+  "generatedAt": "2026-12-04T01:07:11.695Z",
+  "totalFiles": 166,
+  "totalBytes": 23140068,
+  "sources": [
+    "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+    "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+    "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+    "https://github.com/KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+    "https://github.com/polygonalmind/100Avatars",
+    "https://github.com/KenneyNL/Starter-Kit-City-Builder",
+    "https://github.com/KenneyNL/Starter-Kit-Racing",
+    "https://github.com/KenneyNL/Starter-Kit-FPS"
+  ],
+  "files": [
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/Barbarian.glb",
+      "bytes": 3613268
+    },
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/Knight.glb",
+      "bytes": 3659532
+    },
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/Mage.glb",
+      "bytes": 3589240
+    },
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/Rogue.glb",
+      "bytes": 3616284
+    },
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/Rogue_Hooded.glb",
+      "bytes": 3597652
+    },
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/barbarian_texture.png",
+      "bytes": 15089
+    },
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/knight_texture.png",
+      "bytes": 14172
+    },
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/mage_texture.png",
+      "bytes": 16311
+    },
+    {
+      "category": "characters",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/rogue_texture.png",
+      "bytes": 16670
+    },
+    {
+      "category": "license",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/characters/LICENSE.txt",
+      "bytes": 891
+    },
+    {
+      "category": "weapons",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/dagger.gltf",
+      "bytes": 3065
+    },
+    {
+      "category": "weapons_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/dagger.bin",
+      "bytes": 7656
+    },
+    {
+      "category": "weapons",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/sword_1handed.gltf",
+      "bytes": 3080
+    },
+    {
+      "category": "weapons_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/sword_1handed.bin",
+      "bytes": 13256
+    },
+    {
+      "category": "weapons",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/axe_1handed.gltf",
+      "bytes": 3087
+    },
+    {
+      "category": "weapons_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/axe_1handed.bin",
+      "bytes": 12524
+    },
+    {
+      "category": "weapons",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/crossbow_1handed.gltf",
+      "bytes": 3083
+    },
+    {
+      "category": "weapons_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/crossbow_1handed.bin",
+      "bytes": 25200
+    },
+    {
+      "category": "weapons",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/crossbow_2handed.gltf",
+      "bytes": 3083
+    },
+    {
+      "category": "weapons_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/crossbow_2handed.bin",
+      "bytes": 34896
+    },
+    {
+      "category": "weapons",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/smokebomb.gltf",
+      "bytes": 3073
+    },
+    {
+      "category": "weapons_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/smokebomb.bin",
+      "bytes": 11460
+    },
+    {
+      "category": "weapons",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/shield_round.gltf",
+      "bytes": 3083
+    },
+    {
+      "category": "weapons_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/shield_round.bin",
+      "bytes": 12008
+    },
+    {
+      "category": "textures",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/barbarian_texture.png",
+      "bytes": 15089
+    },
+    {
+      "category": "textures",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/knight_texture.png",
+      "bytes": 14172
+    },
+    {
+      "category": "textures",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/mage_texture.png",
+      "bytes": 16311
+    },
+    {
+      "category": "textures",
+      "repo": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "path": "kaykit/weapons/rogue_texture.png",
+      "bytes": 16670
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/base.gltf",
+      "bytes": 2953
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/base.bin",
+      "bytes": 3432
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/bench.gltf",
+      "bytes": 3024
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/bench.bin",
+      "bytes": 2824
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/box_A.gltf",
+      "bytes": 3044
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/box_A.bin",
+      "bytes": 2240
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/box_B.gltf",
+      "bytes": 3044
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/box_B.bin",
+      "bytes": 1336
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_A.gltf",
+      "bytes": 2980
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_A.bin",
+      "bytes": 49512
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_B.gltf",
+      "bytes": 2980
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_B.bin",
+      "bytes": 65468
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_C.gltf",
+      "bytes": 2979
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_C.bin",
+      "bytes": 61512
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_D.gltf",
+      "bytes": 2996
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_D.bin",
+      "bytes": 69812
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_E.gltf",
+      "bytes": 3014
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_E.bin",
+      "bytes": 84840
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_F.gltf",
+      "bytes": 3014
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_F.bin",
+      "bytes": 84272
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_G.gltf",
+      "bytes": 3016
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_G.bin",
+      "bytes": 103708
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_H.gltf",
+      "bytes": 3016
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/building_H.bin",
+      "bytes": 118064
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/bush.gltf",
+      "bytes": 3022
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/bush.bin",
+      "bytes": 3056
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_hatchback.gltf",
+      "bytes": 10952
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_hatchback.bin",
+      "bytes": 53564
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_police.gltf",
+      "bytes": 10937
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_police.bin",
+      "bytes": 62168
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_sedan.gltf",
+      "bytes": 10928
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_sedan.bin",
+      "bytes": 55332
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_stationwagon.gltf",
+      "bytes": 10970
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_stationwagon.bin",
+      "bytes": 56172
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_taxi.gltf",
+      "bytes": 10924
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/car_taxi.bin",
+      "bytes": 58704
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/dumpster.gltf",
+      "bytes": 3033
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/dumpster.bin",
+      "bytes": 8180
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/firehydrant.gltf",
+      "bytes": 3067
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/firehydrant.bin",
+      "bytes": 8056
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_corner.gltf",
+      "bytes": 2971
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_corner.bin",
+      "bytes": 7408
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_junction.gltf",
+      "bytes": 2992
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_junction.bin",
+      "bytes": 9724
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_straight.gltf",
+      "bytes": 2974
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_straight.bin",
+      "bytes": 3676
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_straight_crossing.gltf",
+      "bytes": 2992
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_straight_crossing.bin",
+      "bytes": 4096
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_tsplit.gltf",
+      "bytes": 2971
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/road_tsplit.bin",
+      "bytes": 7548
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/streetlight.gltf",
+      "bytes": 3067
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/streetlight.bin",
+      "bytes": 7136
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/trafficlight_A.gltf",
+      "bytes": 3079
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/trafficlight_A.bin",
+      "bytes": 30664
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/trash_A.gltf",
+      "bytes": 3029
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/trash_A.bin",
+      "bytes": 620
+    },
+    {
+      "category": "city",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/watertower.gltf",
+      "bytes": 3065
+    },
+    {
+      "category": "city_bin",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/watertower.bin",
+      "bytes": 8268
+    },
+    {
+      "category": "textures",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/citybits_texture.png",
+      "bytes": 19885
+    },
+    {
+      "category": "license",
+      "repo": "KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "path": "kaykit/city/LICENSE.txt",
+      "bytes": 828
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/bed_single_A.gltf",
+      "bytes": 3009
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/bed_single_A.bin",
+      "bytes": 22044
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/couch.gltf",
+      "bytes": 3014
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/couch.bin",
+      "bytes": 21416
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/couch_pillows.gltf",
+      "bytes": 3030
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/couch_pillows.bin",
+      "bytes": 27632
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/table_medium.gltf",
+      "bytes": 2973
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/table_medium.bin",
+      "bytes": 9328
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/table_small.gltf",
+      "bytes": 2979
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/table_small.bin",
+      "bytes": 9328
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/chair_A.gltf",
+      "bytes": 3022
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/chair_A.bin",
+      "bytes": 16504
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/chair_stool.gltf",
+      "bytes": 3042
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/chair_stool.bin",
+      "bytes": 10832
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/lamp_standing.gltf",
+      "bytes": 3034
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/lamp_standing.bin",
+      "bytes": 11648
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/lamp_table.gltf",
+      "bytes": 3029
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/lamp_table.bin",
+      "bytes": 12816
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/cabinet_small_decorated.gltf",
+      "bytes": 3068
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/cabinet_small_decorated.bin",
+      "bytes": 27552
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/book_set.gltf",
+      "bytes": 3051
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/book_set.bin",
+      "bytes": 11576
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/pictureframe_medium.gltf",
+      "bytes": 3069
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/pictureframe_medium.bin",
+      "bytes": 3176
+    },
+    {
+      "category": "furniture",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/rug_rectangle_A.gltf",
+      "bytes": 2971
+    },
+    {
+      "category": "furniture_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/rug_rectangle_A.bin",
+      "bytes": 1800
+    },
+    {
+      "category": "textures",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/furniturebits_texture.png",
+      "bytes": 15605
+    },
+    {
+      "category": "license",
+      "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "path": "kaykit/furniture/LICENSE.txt",
+      "bytes": 827
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Barrel_A.gltf",
+      "bytes": 2979
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Barrel_A.bin",
+      "bytes": 14656
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Barrel_B.gltf",
+      "bytes": 2979
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Barrel_B.bin",
+      "bytes": 14656
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Barrel_C.gltf",
+      "bytes": 2979
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Barrel_C.bin",
+      "bytes": 14656
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Box_A.gltf",
+      "bytes": 3059
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Box_A.bin",
+      "bytes": 3984
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Box_B.gltf",
+      "bytes": 3062
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Box_B.bin",
+      "bytes": 5856
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Can_A.gltf",
+      "bytes": 3067
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Can_A.bin",
+      "bytes": 8864
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Coin_A.gltf",
+      "bytes": 2999
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Coin_A.bin",
+      "bytes": 9672
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Door_A.gltf",
+      "bytes": 3049
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Door_A.bin",
+      "bytes": 14768
+    },
+    {
+      "category": "props",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Pallet_Small.gltf",
+      "bytes": 3005
+    },
+    {
+      "category": "props_bin",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/Pallet_Small.bin",
+      "bytes": 9240
+    },
+    {
+      "category": "textures",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/prototypebits_texture.png",
+      "bytes": 29696
+    },
+    {
+      "category": "license",
+      "repo": "KayKit-Game-Assets/KayKit-Prototype-Bits-1.0",
+      "path": "kaykit/props/LICENSE.txt",
+      "bytes": 827
+    },
+    {
+      "category": "avatars",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_001_Crimsom.fbx",
+      "bytes": 272172
+    },
+    {
+      "category": "avatars_tex",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_001_Crimsom.png",
+      "bytes": 188122
+    },
+    {
+      "category": "avatars",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_003_Jimmy.fbx",
+      "bytes": 318956
+    },
+    {
+      "category": "avatars_tex",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_003_Jimmy.png",
+      "bytes": 227346
+    },
+    {
+      "category": "avatars",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_004_OldMoustache.fbx",
+      "bytes": 284876
+    },
+    {
+      "category": "avatars_tex",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_004_OldMoustache.png",
+      "bytes": 69659
+    },
+    {
+      "category": "avatars",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_006_Cappy.fbx",
+      "bytes": 306396
+    },
+    {
+      "category": "avatars_tex",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_006_Cappy.png",
+      "bytes": 220895
+    },
+    {
+      "category": "avatars",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_007_Observer.fbx",
+      "bytes": 209388
+    },
+    {
+      "category": "avatars_tex",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/100Avatars_007_Observer.png",
+      "bytes": 225617
+    },
+    {
+      "category": "license",
+      "repo": "polygonalmind/100Avatars",
+      "path": "avatars/README.txt",
+      "bytes": 106
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/building-garage.glb",
+      "bytes": 19204
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/building-small-a.glb",
+      "bytes": 39660
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/building-small-b.glb",
+      "bytes": 49764
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/building-small-c.glb",
+      "bytes": 70088
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/building-small-d.glb",
+      "bytes": 39348
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/grass-trees.glb",
+      "bytes": 38160
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/grass-trees-tall.glb",
+      "bytes": 47016
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/pavement-fountain.glb",
+      "bytes": 14076
+    },
+    {
+      "category": "kenney_city",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/road-straight-lightposts.glb",
+      "bytes": 18216
+    },
+    {
+      "category": "textures",
+      "repo": "KenneyNL/Starter-Kit-City-Builder",
+      "path": "kenney/city/Textures/colormap.png",
+      "bytes": 10108
+    },
+    {
+      "category": "kenney_vehicles",
+      "repo": "KenneyNL/Starter-Kit-Racing",
+      "path": "kenney/vehicles/vehicle-truck-green.glb",
+      "bytes": 104228
+    },
+    {
+      "category": "kenney_vehicles",
+      "repo": "KenneyNL/Starter-Kit-Racing",
+      "path": "kenney/vehicles/vehicle-truck-red.glb",
+      "bytes": 92436
+    },
+    {
+      "category": "kenney_vehicles",
+      "repo": "KenneyNL/Starter-Kit-Racing",
+      "path": "kenney/vehicles/vehicle-truck-yellow.glb",
+      "bytes": 93480
+    },
+    {
+      "category": "kenney_vehicles",
+      "repo": "KenneyNL/Starter-Kit-Racing",
+      "path": "kenney/vehicles/vehicle-motorcycle.glb",
+      "bytes": 97172
+    },
+    {
+      "category": "textures",
+      "repo": "KenneyNL/Starter-Kit-Racing",
+      "path": "kenney/vehicles/Textures/colormap.png",
+      "bytes": 10219
+    },
+    {
+      "category": "kenney_fps",
+      "repo": "KenneyNL/Starter-Kit-FPS",
+      "path": "kenney/fps/blaster.glb",
+      "bytes": 59552
+    },
+    {
+      "category": "kenney_fps",
+      "repo": "KenneyNL/Starter-Kit-FPS",
+      "path": "kenney/fps/blaster-repeater.glb",
+      "bytes": 66288
+    },
+    {
+      "category": "kenney_fps",
+      "repo": "KenneyNL/Starter-Kit-FPS",
+      "path": "kenney/fps/cloud.glb",
+      "bytes": 23784
+    },
+    {
+      "category": "textures",
+      "repo": "KenneyNL/Starter-Kit-FPS",
+      "path": "kenney/fps/Textures/colormap.png",
+      "bytes": 9265
+    }
+  ]
+}

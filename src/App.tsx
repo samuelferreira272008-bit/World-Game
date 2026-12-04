@@ -3,6 +3,7 @@ import { ControlsModal } from './components/ControlsModal';
 import { HubModal } from './components/HubModal';
 import { HudOverlay } from './components/HudOverlay';
 import { MerchantModal } from './components/MerchantModal';
+import { OfflineIndicator } from './components/PWAInstallButton';
 import { GameOverModal, PauseModal } from './components/StatusModals';
 import { TitleScreen } from './components/TitleScreen';
 import { ArenaEngine } from './game/engine';
@@ -347,7 +348,7 @@ export default function App() {
   }, []);
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden bg-[#0e100f]">
+    <main className="relative w-screen h-screen overflow-hidden bg-[#1c1916]">
       {/* Isolated WebGL Viewport Container */}
       <div
         ref={mountRef}
@@ -448,6 +449,8 @@ export default function App() {
           onReturnTitle={returnToTitle}
         />
       )}
+
+      <OfflineIndicator />
     </main>
   );
 }

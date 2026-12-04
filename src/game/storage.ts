@@ -8,6 +8,7 @@ import {
   CameraMode,
   ColorblindMode,
   KeyBindings,
+  ModelPackId,
   SurvivorProfile,
   VegaSkillId,
   VegaSkinId,
@@ -136,6 +137,7 @@ export function sanitizeSettings(raw: unknown): AccessibilitySettings {
     : DEFAULT_ACCESSIBILITY_SETTINGS.colorblindMode;
 
   const cameraMode: CameraMode = obj.cameraMode === 'tactical' ? 'tactical' : 'tps';
+  const modelPack: ModelPackId = obj.modelPack === 'kaykit' ? 'kaykit' : 'polyfork';
   const touchControls =
     obj.touchControls === 'on' || obj.touchControls === 'off' ? obj.touchControls : 'auto';
   const crouchMode = obj.crouchMode === 'hold' ? 'hold' : 'toggle';
@@ -147,6 +149,7 @@ export function sanitizeSettings(raw: unknown): AccessibilitySettings {
     colorblindMode,
     assistedAim: typeof obj.assistedAim === 'boolean' ? obj.assistedAim : DEFAULT_ACCESSIBILITY_SETTINGS.assistedAim,
     cameraMode,
+    modelPack,
     touchControls,
     touchAutoFire: typeof obj.touchAutoFire === 'boolean' ? obj.touchAutoFire : DEFAULT_ACCESSIBILITY_SETTINGS.touchAutoFire,
     touchScale: clampFloat(obj.touchScale, 0.85, 1.35, DEFAULT_ACCESSIBILITY_SETTINGS.touchScale),

@@ -45,6 +45,7 @@ import {
 } from './missions';
 import { DEFAULT_PLUGINS, mergeEnabledPlugins, parseCustomPluginJson } from './plugins';
 import { DEFAULT_ACCESSIBILITY_SETTINGS } from './input';
+import { searchLocalAssetCatalog } from './polyforkAssets';
 import {
   DEFAULT_PROFILE,
   deserializeVerified,
@@ -414,4 +415,17 @@ test('Mission 1 and Mission 2 advance scenes, handle routes, and restore checkpo
   advanceMissionScene(m2);
   const done = advanceMissionScene(m2);
   assert.equal(done.completed, true);
+});
+
+test('modelPack setting sanitizes safely and local asset catalog filters Polyfork/KayKit/Kenney offline', () => {
+  assert.equal(sanitizeSettings({ modelPack: 'kaykit' }).modelPack, 'kaykit');
+  assert.equal(sanitizeSettings({ modelPack: 'polyfork' }).modelPack, 'polyfork');
+  assert.equal(sanitizeSettings({ modelPack: 'unknown_pack' }).modelPack, 'polyfork');
+
+  const kaykitHits = searchLocalAssetCatalog('KayKit');
+  assert.ok(kaykitHits.length >= 6);
+  assert.ok(kaykitHits.every((item) => item.localOffline === true));
+
+  const kenneyHits = searchLocalAssetCatalog('cloud');
+  assert.ok(kenneyHits.some((item) => item.id === 'kenney-fps-cloud'));
 });

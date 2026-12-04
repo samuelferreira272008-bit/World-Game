@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=The Arena — O Bairro 3D
+Comment=Sobrevivência urbana 3D offline (WebGL + PWA)
+Exec=bash -c 'cd "$(dirname "%k")" && ./jogar-offline.sh'
+Icon=icon.svg
+Terminal=true
+Categories=Game;ActionGame;
+StartupNotify=true

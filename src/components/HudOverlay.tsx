@@ -52,8 +52,8 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
   const minsInt = Math.floor((hud.timeOfDayHours - hoursInt) * 60);
   const clockStr = `${String(hoursInt).padStart(2, '0')}:${String(minsInt).padStart(2, '0')}`;
 
-  const stickDiameter = Math.round(82 * accessibility.touchScale);
-  const knobTravel = Math.round(24 * accessibility.touchScale);
+  const stickDiameter = Math.round(80 * accessibility.touchScale);
+  const knobTravel = Math.round(23 * accessibility.touchScale);
   const activeWeaponDef = WEAPONS[hud.activeWeapon];
   const palette = getTacticalPalette(accessibility.colorblindMode);
   const isDriving = hud.playerMode === 'driving' || hud.playerMode === 'boating';
@@ -112,18 +112,16 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
 
   const textScaleClass = accessibility.largeText ? 'text-xs sm:text-sm' : 'text-[10px] sm:text-xs';
   const kb = accessibility.keyBindings;
-  const pcQuickHint = hud.gamepadConnected
-    ? `Controle: ${hud.gamepadName}`
-    : isDriving
-      ? `${getKeyDisplayLabel(kb.moveUp)}/${getKeyDisplayLabel(kb.moveDown)} Acelerar/Ré · ${getKeyDisplayLabel(kb.lightsHorn)} Luz/Buzina · ${getKeyDisplayLabel(kb.interact)} Sair`
-      : `${getKeyDisplayLabel(kb.gancho)} Gancho (${getKeyDisplayLabel(kb.ganchoMode)}) · ${getKeyDisplayLabel(kb.interact)} Interagir · ${getKeyDisplayLabel(kb.cameraMode)} Câmara`;
-
   const ganchoReady = hud.ganchoCooldown <= 0.05;
+
+  // Dynamic TF2 Cross fill height (y from 54 down to 6)
+  const crossFillTop = 54 - (hpPct / 100) * 48;
+  const crossFillColor = hpPct <= 30 ? '#b8383b' : hpPct <= 55 ? '#e87d2f' : '#ece5d3';
 
   const weaponDock = (
     <div
       data-weapon-dock="true"
-      className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 bg-[rgba(14,16,15,0.88)] border border-[#3a362e] p-1 sm:p-1.5 max-w-full overflow-x-auto"
+      className="pointer-events-auto tf2-hud-plaque flex items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 max-w-full overflow-x-auto"
     >
       {hud.unlockedWeapons.map((wId) => {
         const def = WEAPONS[wId];
@@ -137,8 +135,10 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
               e.currentTarget.blur();
               onSelectWeapon(wId);
             }}
-            className={`px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-left transition-colors cursor-pointer shrink-0 min-w-[46px] sm:min-w-[74px] ${
-              active ? 'bg-[#d97706] text-[#111210]' : 'bg-[#1c1f1d] hover:bg-[#2a2d29] text-[#e7e1d3]'
+            className={`px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-left border transition-colors cursor-pointer shrink-0 min-w-[46px] sm:min-w-[74px] ${
+              active
+                ? 'bg-[#cf6a32] border-[#f4a261] text-[#191512]'
+                : 'bg-[#1a1714] hover:bg-[#2d2722] border-[#4d453c] text-[#ece5d3]'
             }`}
           >
             <div className="flex items-center justify-between gap-1 text-[9px] sm:text-[10px] font-mono-num font-bold">
@@ -147,7 +147,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                 <span>{hud.reloading ? '...' : `${hud.mag}/${hud.reserveAmmo}`}</span>
               )}
             </div>
-            <div className="text-[10px] sm:text-xs font-semibold truncate max-w-[50px] sm:max-w-[92px]">
+            <div className="text-[10px] sm:text-xs font-bold truncate max-w-[50px] sm:max-w-[92px]">
               {def.name}
             </div>
           </button>
@@ -161,7 +161,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           e.currentTarget.blur();
           inputHub?.triggerTouchAction('throwItem');
         }}
-        className="px-1.5 sm:px-2.5 py-1 sm:py-1.5 bg-[#1c1f1d] hover:bg-[#2a2d29] border border-[#3a362e] text-[#93c5fd] text-[10px] sm:text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
+        className="px-1.5 sm:px-2.5 py-1 sm:py-1.5 bg-[#1a1714] hover:bg-[#2d2722] border border-[#5885a2] text-[#93c5fd] text-[10px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
       >
         Lata ({hud.throwables})
       </button>
@@ -173,10 +173,11 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           e.currentTarget.blur();
           inputHub?.triggerTouchAction('heal');
         }}
-        className="px-1.5 sm:px-2.5 py-1 sm:py-1.5 bg-[#1c1f1d] hover:bg-[#28362a] border border-[#2f4531] text-[#86efac] text-[10px] sm:text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
+        className="px-1.5 sm:px-2.5 py-1 sm:py-1.5 bg-[#1a1714] hover:bg-[#21331c] border border-[#58853c] text-[#88b566] text-[10px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
       >
         Curar ({hud.medkits})
       </button>
+
       <button
         type="button"
         tabIndex={-1}
@@ -184,7 +185,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           e.currentTarget.blur();
           inputHub?.triggerTouchAction('craft');
         }}
-        className="px-1.5 sm:px-2.5 py-1 sm:py-1.5 bg-[#1c1f1d] hover:bg-[#2a2d29] border border-[#3a362e] text-[#fbbf24] text-[10px] sm:text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0"
+        className="px-1.5 sm:px-2.5 py-1 sm:py-1.5 bg-[#1a1714] hover:bg-[#36291d] border border-[#cf6a32] text-[#f4a261] text-[10px] sm:text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
       >
         <span className="sm:hidden">Craft</span>
         <span className="hidden sm:inline">Craft [{getKeyDisplayLabel(kb.craft)}]</span>
@@ -206,10 +207,10 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             e.preventDefault();
             inputHub?.triggerTouchAction('crouch');
           }}
-          className={`px-2 py-1 border text-[10px] font-bold tracking-wide cursor-pointer touch-none ${
+          className={`px-2 py-1 border-2 text-[10px] font-bold tracking-wide cursor-pointer touch-none ${
             hud.isCrouching
-              ? 'bg-[#d97706] border-[#fbbf24] text-[#111210]'
-              : 'bg-[rgba(14,16,15,0.8)] border-[#44403c] text-[#e7e1d3]'
+              ? 'tf2-btn-amber'
+              : 'bg-[#26221e]/90 border-[#7c7062] text-[#ece5d3]'
           }`}
         >
           AGACHAR
@@ -222,13 +223,12 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             e.preventDefault();
             inputHub?.triggerTouchAction('trap');
           }}
-          className="px-2 py-1 bg-[rgba(14,16,15,0.8)] border border-[#44403c] text-[10px] font-bold text-[#fbbf24] cursor-pointer touch-none"
+          className="px-2 py-1 bg-[#26221e]/90 border-2 border-[#7c7062] text-[10px] font-bold text-[#f4a261] cursor-pointer touch-none"
         >
           ARM. ({hud.traps})
         </button>
       </div>
 
-      {/* Left Virtual Joystick */}
       <div
         ref={moveStickRef}
         data-touch-stick="move"
@@ -248,7 +248,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         }}
         onPointerCancel={() => resetStick('move')}
         style={{ width: stickDiameter, height: stickDiameter }}
-        className="relative rounded-full bg-[rgba(14,16,15,0.68)] border-2 border-[#57534e] flex items-center justify-center touch-none select-none"
+        className="relative rounded-full bg-[#26221e]/85 border-2 border-[#7c7062] flex items-center justify-center touch-none select-none"
       >
         <div
           style={{
@@ -256,7 +256,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             width: Math.round(stickDiameter * 0.44),
             height: Math.round(stickDiameter * 0.44),
           }}
-          className="rounded-full bg-[#38bdf8]/85 border border-[#e0f2fe] shadow pointer-events-none flex items-center justify-center text-[9px] font-bold text-[#0c1117]"
+          className="rounded-full bg-[#5885a2] border border-[#ece5d3] shadow pointer-events-none flex items-center justify-center text-[9px] font-bold text-[#ece5d3]"
         >
           MOVER
         </div>
@@ -269,7 +269,6 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
       data-touch-cluster="right"
       className="pointer-events-auto flex flex-col items-end gap-1.5 touch-none select-none shrink-0"
     >
-      {/* Contextual + Gancho Mode + Reload Row */}
       <div className="flex items-center gap-1">
         <button
           type="button"
@@ -289,10 +288,10 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           onPointerLeave={() => {
             if (inputHub) inputHub.touchInteractHeld = false;
           }}
-          className={`px-2 py-1 border text-[10px] font-bold cursor-pointer touch-none ${
+          className={`px-2 py-1 border-2 text-[10px] font-bold cursor-pointer touch-none ${
             hud.nearbyPrompt
-              ? 'bg-[#f59e0b] border-[#fef3c7] text-[#111210]'
-              : 'bg-[rgba(14,16,15,0.8)] border-[#44403c] text-[#cfc8b8]'
+              ? 'tf2-btn-amber'
+              : 'bg-[#26221e]/90 border-[#7c7062] text-[#ece5d3]'
           }`}
         >
           INTERAGIR
@@ -306,7 +305,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             e.preventDefault();
             inputHub?.triggerTouchAction('ganchoMode');
           }}
-          className="px-2 py-1 bg-[rgba(14,16,15,0.8)] border border-[#38bdf8] text-[10px] font-bold text-[#7dd3fc] cursor-pointer touch-none"
+          className="px-2 py-1 bg-[#26221e]/90 border-2 border-[#5885a2] text-[10px] font-bold text-[#93c5fd] cursor-pointer touch-none"
         >
           {hud.ganchoMode === 'pull_self' ? 'PUXAR-SE' : 'PUXAR ALVO'}
         </button>
@@ -320,14 +319,13 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
               e.preventDefault();
               inputHub?.triggerTouchAction('reload');
             }}
-            className="px-2 py-1 bg-[rgba(14,16,15,0.8)] border border-[#44403c] text-[10px] font-bold text-[#e7e1d3] cursor-pointer touch-none"
+            className="px-2 py-1 bg-[#26221e]/90 border-2 border-[#7c7062] text-[10px] font-bold text-[#ece5d3] cursor-pointer touch-none"
           >
             RECAR.
           </button>
         )}
       </div>
 
-      {/* Mobility & Gancho Row */}
       <div className="flex items-center gap-1.5">
         <button
           type="button"
@@ -339,8 +337,8 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           }}
           className={`px-2.5 py-1.5 rounded-full border-2 font-bold text-[10px] cursor-pointer touch-none ${
             ganchoReady
-              ? 'bg-[#0284c7] border-[#7dd3fc] text-[#f0f9ff]'
-              : 'bg-[#1e293b] border-[#475569] text-[#94a3b8]'
+              ? 'bg-[#47718d] border-[#85b2d4] text-[#ece5d3]'
+              : 'bg-[#26221e] border-[#4d453c] text-[#9e9484]'
           }`}
         >
           {ganchoReady ? 'GANCHO' : `${Math.ceil(hud.ganchoCooldown)}s`}
@@ -356,8 +354,8 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           }}
           className={`px-2.5 py-1.5 rounded-full border-2 font-bold text-[10px] cursor-pointer touch-none ${
             hud.isAirborne
-              ? 'bg-[#38bdf8] border-[#e0f2fe] text-[#09121a]'
-              : 'bg-[rgba(14,116,144,0.88)] border-[#38bdf8] text-[#f0f9ff]'
+              ? 'tf2-btn-olive'
+              : 'bg-[#26221e]/90 border-[#88b566] text-[#ece5d3]'
           }`}
         >
           PULAR
@@ -371,13 +369,12 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             e.preventDefault();
             inputHub?.triggerTouchAction('dash');
           }}
-          className="px-2.5 py-1.5 rounded-full bg-[#d97706] border-2 border-[#fbbf24] text-[#111210] font-bold text-[10px] cursor-pointer touch-none"
+          className="px-2.5 py-1.5 rounded-full tf2-btn-amber font-bold text-[10px] cursor-pointer touch-none"
         >
           DASH
         </button>
       </div>
 
-      {/* Bottom Aim Stick + Optional Dedicated Fire Button */}
       <div className="flex items-end gap-2">
         {!accessibility.touchAutoFire && (
           <button
@@ -395,13 +392,12 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             onPointerCancel={() => {
               if (inputHub) inputHub.touchFireButtonHeld = false;
             }}
-            className="w-13 h-13 rounded-full bg-[#dc2626] border-2 border-[#fca5a5] text-[#fef2f2] font-bold text-[10px] tracking-wide cursor-pointer touch-none flex items-center justify-center"
+            className="w-13 h-13 rounded-full tf2-btn-red font-bold text-[10px] tracking-wide cursor-pointer touch-none flex items-center justify-center"
           >
             ATIRAR
           </button>
         )}
 
-        {/* Right Virtual Joystick */}
         <div
           ref={aimStickRef}
           data-touch-stick="aim"
@@ -423,8 +419,8 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           style={{ width: stickDiameter, height: stickDiameter }}
           className={`relative rounded-full border-2 flex items-center justify-center touch-none select-none transition-colors ${
             touchFiringVisual
-              ? 'bg-[rgba(185,28,28,0.72)] border-[#fca5a5]'
-              : 'bg-[rgba(127,29,29,0.55)] border-[#ef4444]'
+              ? 'bg-[#9f3632]/85 border-[#fca5a5]'
+              : 'bg-[#4d201d]/75 border-[#b8383b]'
           }`}
         >
           <div
@@ -433,7 +429,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
               width: Math.round(stickDiameter * 0.44),
               height: Math.round(stickDiameter * 0.44),
             }}
-            className="rounded-full bg-[#ef4444]/90 border border-[#fecaca] shadow pointer-events-none flex items-center justify-center text-[9px] font-bold text-[#fef2f2]"
+            className="rounded-full bg-[#b8383b] border border-[#ece5d3] shadow pointer-events-none flex items-center justify-center text-[9px] font-bold text-[#ece5d3]"
           >
             {accessibility.touchAutoFire ? 'ATIRAR' : 'MIRAR'}
           </div>
@@ -462,7 +458,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         onPointerCancel={() => {
           if (inputHub) inputHub.touchSteerLeftHeld = false;
         }}
-        className="w-16 h-14 bg-[rgba(14,16,15,0.85)] active:bg-[#38bdf8] active:text-[#09121a] border-2 border-[#38bdf8] text-[#e0f2fe] font-bold text-xs cursor-pointer touch-none flex items-center justify-center"
+        className="w-16 h-14 bg-[#26221e]/90 active:bg-[#5885a2] border-2 border-[#7c7062] text-[#ece5d3] font-bold text-xs cursor-pointer touch-none flex items-center justify-center"
       >
         ESQ
       </button>
@@ -481,7 +477,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         onPointerCancel={() => {
           if (inputHub) inputHub.touchSteerRightHeld = false;
         }}
-        className="w-16 h-14 bg-[rgba(14,16,15,0.85)] active:bg-[#38bdf8] active:text-[#09121a] border-2 border-[#38bdf8] text-[#e0f2fe] font-bold text-xs cursor-pointer touch-none flex items-center justify-center"
+        className="w-16 h-14 bg-[#26221e]/90 active:bg-[#5885a2] border-2 border-[#7c7062] text-[#ece5d3] font-bold text-xs cursor-pointer touch-none flex items-center justify-center"
       >
         DIR
       </button>
@@ -502,7 +498,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             e.preventDefault();
             inputHub?.triggerTouchAction('interact');
           }}
-          className="px-2.5 py-1.5 bg-[#f59e0b] border border-[#fef3c7] text-[#111210] font-bold text-[10px] cursor-pointer touch-none"
+          className="px-2.5 py-1.5 tf2-btn-amber font-bold text-[10px] cursor-pointer touch-none"
         >
           SAIR [E]
         </button>
@@ -514,7 +510,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             e.preventDefault();
             inputHub?.triggerTouchAction('lightsHorn');
           }}
-          className="px-2 py-1.5 bg-[#1e293b] border border-[#38bdf8] text-[#e0f2fe] font-bold text-[10px] cursor-pointer touch-none"
+          className="px-2 py-1.5 bg-[#26221e]/90 border-2 border-[#5885a2] text-[#ece5d3] font-bold text-[10px] cursor-pointer touch-none"
         >
           LUZ/BUZ
         </button>
@@ -533,7 +529,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           onPointerCancel={() => {
             if (inputHub) inputHub.touchHandbrakeHeld = false;
           }}
-          className="px-2 py-1.5 bg-[rgba(180,83,9,0.85)] border border-[#fbbf24] text-[#fef3c7] font-bold text-[10px] cursor-pointer touch-none"
+          className="px-2 py-1.5 bg-[#6c421c]/90 border-2 border-[#cf6a32] text-[#ece5d3] font-bold text-[10px] cursor-pointer touch-none"
         >
           DRIFT
         </button>
@@ -554,7 +550,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           onPointerCancel={() => {
             if (inputHub) inputHub.touchBrakeHeld = false;
           }}
-          className="w-16 h-14 bg-[rgba(127,29,29,0.86)] border-2 border-[#ef4444] text-[#fef2f2] font-bold text-[11px] cursor-pointer touch-none flex items-center justify-center"
+          className="w-16 h-14 tf2-btn-red font-bold text-[11px] cursor-pointer touch-none flex items-center justify-center"
         >
           FREIO/RÉ
         </button>
@@ -573,7 +569,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           onPointerCancel={() => {
             if (inputHub) inputHub.touchAccelHeld = false;
           }}
-          className="w-20 h-16 bg-[rgba(22,101,52,0.9)] border-2 border-[#4ade80] text-[#f0fdf4] font-bold text-xs cursor-pointer touch-none flex items-center justify-center"
+          className="w-20 h-16 tf2-btn-olive font-bold text-xs cursor-pointer touch-none flex items-center justify-center"
         >
           ACELERAR
         </button>
@@ -583,7 +579,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-2.5 sm:p-3 md:p-5 ${
+      className={`fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-2.5 sm:p-3.5 md:p-4 ${
         accessibility.highContrast ? 'high-contrast-hud' : ''
       }`}
     >
@@ -615,62 +611,65 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           className="fixed inset-0 pointer-events-none"
           style={{
             boxShadow: hud.inHazardSector
-              ? 'inset 0 0 90px rgba(220, 38, 38, 0.55)'
-              : 'inset 0 0 70px rgba(185, 28, 28, 0.42)',
+              ? 'inset 0 0 90px rgba(184, 56, 59, 0.55)'
+              : 'inset 0 0 70px rgba(159, 54, 50, 0.42)',
           }}
         />
       )}
 
-      {/* TOP ROW: Left Vitality & Zone | Center Mission & Megaphone | Right Camera, Minimap & Utility */}
+      {/* TOP ROW: Left Zone/Survival Plaque | Center TF2 Match Strip + Objective | Right Camera, Minimap & Cream Kill-Feed */}
       <div className="flex items-start justify-between gap-2 sm:gap-4">
-        {/* TOP-LEFT: Zone, Reputation Profile, HP, Stamina & Survival Needs */}
-        <div className="bg-[rgba(14,16,15,0.86)] border border-[#3a362e] px-2.5 sm:px-3.5 py-2 sm:py-2.5 w-[178px] sm:min-w-[238px] sm:max-w-[285px]">
+        {/* TOP-LEFT: Zone, Profile, Needs & Supplies (+ Compact Mobile HP) */}
+        <div className="tf2-hud-plaque px-2.5 sm:px-3 py-2 w-[178px] sm:min-w-[238px] sm:max-w-[275px]">
           <div
             data-hud-zone="true"
-            className="text-[10px] sm:text-[11px] font-semibold tracking-wide text-[#fbbf24] border-b border-[#2d2b25] pb-1 mb-1.5 flex items-center justify-between gap-1.5"
+            className="text-[10px] sm:text-[11px] font-bold tracking-wide text-[#f4a261] border-b border-[#4d453c] pb-1 mb-1.5 flex items-center justify-between gap-1.5"
           >
             <span className="truncate">
               {hud.insideBuildingName ? `Interior: ${hud.insideBuildingName}` : hud.currentZone}
             </span>
             <span
               data-hud-rep-profile="true"
-              className="font-mono-num text-[10px] px-1.5 py-0.5 bg-[#232623] border border-[#3f3a31] text-[#38bdf8] shrink-0"
+              className="font-mono-num text-[10px] px-1.5 py-0.5 bg-[#1a1714] border border-[#7c7062] text-[#85b2d4] shrink-0"
             >
               {hud.reputationProfile}
             </span>
           </div>
 
-          <div className="flex items-baseline justify-between mb-1">
-            <span className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#cfc8b8]">VIDA</span>
-            <span className="font-display font-bold text-lg sm:text-2xl leading-none text-[#f3efe6] font-mono-num">
-              {hud.hp}
-              <span className="text-[11px] text-[#9e9687]">/{hud.maxHp}</span>
-            </span>
-          </div>
-          {/* Delayed Ghost Trail HP Bar */}
-          <div className="relative h-2 sm:h-2.5 bg-[#1c1f1d] overflow-hidden mb-1">
-            <div className="absolute inset-y-0 left-0 bg-[#f59e0b]/70" style={{ width: `${ghostPct}%` }} />
-            <div className="absolute inset-y-0 left-0 bg-[#dc2626]" style={{ width: `${hpPct}%` }} />
-          </div>
-
-          {/* Stamina */}
-          <div className="flex items-center justify-between text-[10px] text-[#a8a295] mb-0.5">
-            <span>VIGOR</span>
-            <span className="font-mono-num">{hud.stamina}%</span>
-          </div>
-          <div className="h-1.5 bg-[#1c1f1d] overflow-hidden mb-1.5">
-            <div className="h-full bg-[#38bdf8]" style={{ width: `${stamPct}%` }} />
+          {/* Mobile compact HP + Vigor */}
+          <div className="md:hidden mb-1.5">
+            <div className="flex items-baseline justify-between mb-0.5">
+              <span className="text-[10px] font-bold text-[#c9bfa9]">VIDA</span>
+              <span className="font-display font-bold text-lg leading-none text-[#ece5d3] font-mono-num">
+                {hud.hp}
+                <span className="text-[10px] text-[#a89d8b]">/{hud.maxHp}</span>
+              </span>
+            </div>
+            <div className="relative h-2 bg-[#1a1714] overflow-hidden mb-1">
+              <div className="absolute inset-y-0 left-0 bg-[#e87d2f]/75" style={{ width: `${ghostPct}%` }} />
+              <div className="absolute inset-y-0 left-0 bg-[#b8383b]" style={{ width: `${hpPct}%` }} />
+            </div>
+            <div className="h-1 bg-[#1a1714] overflow-hidden">
+              <div className="h-full bg-[#5885a2]" style={{ width: `${stamPct}%` }} />
+            </div>
           </div>
 
-          {/* Compact Needs & Intel Row */}
-          <div className={`flex items-center justify-between gap-1 text-[#d6cfc0] font-mono-num whitespace-nowrap ${textScaleClass}`}>
+          {/* Survival Needs */}
+          <div className={`flex items-center justify-between gap-1 text-[#ece5d3] font-mono-num whitespace-nowrap ${textScaleClass}`}>
             <span>F{hud.hunger}</span>
             <span>S{hud.thirst}</span>
             <span>T{hud.temperature}°</span>
-            <span className="text-[#38bdf8]">Intel {hud.intel}/3</span>
+            <span className="text-[#85b2d4] font-bold">Intel {hud.intel}/3</span>
           </div>
 
-          {/* Active States / Injuries */}
+          {/* Materials & Crafting Counts (Desktop) */}
+          <div className="hidden md:flex items-center justify-between gap-1 mt-1 pt-1 border-t border-[#4d453c] text-[10px] font-mono-num text-[#c9bfa9]">
+            <span>Sucata {hud.scrap}</span>
+            <span>Mad. {hud.wood}</span>
+            <span>Kits {hud.medkits}</span>
+            <span>Arm. {hud.traps}</span>
+          </div>
+
           {(hud.injuries.leg ||
             hud.injuries.arm ||
             hud.isHiddenInBush ||
@@ -678,22 +677,34 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             hud.isCrouching ||
             hud.isAirborne ||
             hud.isSwimming) && (
-            <div className="mt-1.5 pt-1 border-t border-[#2d2b25] flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] sm:text-[11px] font-semibold">
+            <div className="mt-1.5 pt-1 border-t border-[#4d453c] flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] sm:text-[11px] font-bold">
               {hud.injuries.leg && <span style={{ color: palette.dangerText }}>Perna Ferida</span>}
               {hud.injuries.arm && <span style={{ color: palette.dangerText }}>Braço Ferido</span>}
-              {hud.isSwimming && <span className="text-[#38bdf8]">Nadando</span>}
+              {hud.isSwimming && <span className="text-[#85b2d4]">Nadando</span>}
               {hud.isHiddenInBush && <span style={{ color: palette.positiveText }}>Oculta</span>}
-              {hud.isCrouching && !hud.isHiddenInBush && <span className="text-[#fbbf24]">Agachada</span>}
-              {hud.isAirborne && <span className="text-[#38bdf8]">No Ar</span>}
+              {hud.isCrouching && !hud.isHiddenInBush && <span className="text-[#f4a261]">Agachada</span>}
+              {hud.isAirborne && <span className="text-[#85b2d4]">No Ar</span>}
               {hud.inHazardSector && <span style={{ color: palette.dangerText }}>Setor em Colapso!</span>}
             </div>
           )}
         </div>
 
-        {/* TOP-CENTER: Mission Objective, Dynamic Event & Megaphone (Desktop) */}
+        {/* TOP-CENTER: TF2 Match Status Strip + Mission Objective & Megaphone */}
         <div className="hidden md:flex flex-col items-center gap-1.5 max-w-md text-center">
+          <div className="tf2-hud-plaque px-4 py-1 flex items-center gap-3 font-mono-num text-xs">
+            <span className="font-bold text-[#e87d2f]">
+              VIVOS {hud.survivorsAlive}/{hud.totalSurvivors}
+            </span>
+            <span className="text-[#7c7062]">|</span>
+            <span className="font-display font-bold text-lg leading-none text-[#ece5d3]">
+              D{hud.dayCount} · {clockStr}
+            </span>
+            <span className="text-[#7c7062]">|</span>
+            <span className="font-bold text-[#88b566]">ABATES {hud.kills}</span>
+          </div>
+
           {hud.activeEvent !== 'none' && (
-            <div className="bg-[rgba(127,29,29,0.9)] border border-[#ef4444] px-3 py-1 text-xs font-semibold text-[#fef2f2] font-mono-num">
+            <div className="tf2-btn-red px-3 py-1 text-xs font-bold font-mono-num">
               {hud.activeEvent === 'manhunt'
                 ? `CAÇADA DOS RICOS · ${hud.eventTimer}s`
                 : hud.activeEvent === 'storm'
@@ -705,32 +716,29 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           )}
 
           {hud.missionProgress && (
-            <div
-              data-hud-mission="true"
-              className="bg-[rgba(14,16,15,0.9)] border border-[#d97706] px-3.5 py-1.5 text-xs text-[#fef3c7]"
-            >
-              <div className="flex items-center justify-center gap-2 font-bold text-[#fbbf24]">
+            <div data-hud-mission="true" className="tf2-hud-plaque px-3.5 py-1.5 text-xs text-[#ece5d3]">
+              <div className="flex items-center justify-center gap-2 font-bold text-[#f4a261]">
                 <span>{hud.missionProgress.sceneTitle}</span>
-                <span className="font-mono-num text-[10px] text-[#d6cfc0]">
+                <span className="font-mono-num text-[10px] text-[#c9bfa9]">
                   ({Math.min(hud.missionProgress.sceneIndex + 1, hud.missionProgress.totalScenes)}/
                   {hud.missionProgress.totalScenes})
                 </span>
                 {hud.missionProgress.checkpointReached && (
-                  <span className="text-[10px] text-[#38bdf8]">· CP</span>
+                  <span className="text-[10px] text-[#85b2d4]">· CP</span>
                 )}
               </div>
-              <div className="text-[11px] text-[#e7e1d3] mt-0.5">{hud.missionProgress.objectiveText}</div>
+              <div className="text-[11px] text-[#d6cebc] mt-0.5">{hud.missionProgress.objectiveText}</div>
             </div>
           )}
 
           {hud.radioMessage && (
-            <div className="bg-[rgba(14,16,15,0.84)] border border-[#3a362e] px-3.5 py-1.5 text-xs text-[#e7e1d3]">
+            <div className="bg-[#231f1b]/90 border border-[#7c7062] px-3.5 py-1 text-xs text-[#ece5d3]">
               {hud.radioMessage}
             </div>
           )}
         </div>
 
-        {/* TOP-RIGHT: Camera Toggle, Aim Toggle, Utility & 6-Zone Bairro Minimap */}
+        {/* TOP-RIGHT: Camera, Aim, Utility, Minimap & TF2 Cream Kill-Feed */}
         <div className="flex flex-col items-end gap-1.5 sm:gap-2">
           <div className="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
             <button
@@ -742,7 +750,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                 onToggleCamera();
               }}
               title="Alternar Câmara (3ª Pessoa / Tática) [B]"
-              className="px-2 sm:px-2.5 py-1.5 bg-[rgba(14,16,15,0.86)] hover:bg-[#252824] border border-[#38bdf8] text-[10px] sm:text-[11px] font-semibold text-[#7dd3fc] cursor-pointer"
+              className="px-2 sm:px-2.5 py-1.5 bg-[#26221e]/90 hover:bg-[#38312b] border-2 border-[#5885a2] text-[10px] sm:text-[11px] font-bold text-[#ece5d3] cursor-pointer"
             >
               {hud.cameraMode === 'tps' ? 'TPS [B]' : 'Tático [B]'}
             </button>
@@ -755,7 +763,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                 onToggleAimMode();
               }}
               title="Alternar Mira Assistida / Manual"
-              className="hidden sm:inline-block px-2.5 py-1.5 bg-[rgba(14,16,15,0.86)] hover:bg-[#252824] border border-[#3a362e] text-[11px] font-semibold text-[#e7e1d3] cursor-pointer"
+              className="hidden sm:inline-block px-2.5 py-1.5 tf2-btn-taupe text-[11px] font-bold cursor-pointer"
             >
               {hud.assistedAim ? 'Assistida' : 'Manual'}
             </button>
@@ -768,7 +776,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                 e.currentTarget.blur();
                 onToggleMute();
               }}
-              className="w-8 h-8 flex items-center justify-center bg-[rgba(14,16,15,0.86)] hover:bg-[#252824] border border-[#3a362e] text-[#f3efe6] cursor-pointer"
+              className="w-8 h-8 flex items-center justify-center tf2-btn-taupe cursor-pointer"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
                 {accessibility.muted ? (
@@ -787,7 +795,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                 e.currentTarget.blur();
                 onPause();
               }}
-              className="w-8 h-8 flex items-center justify-center bg-[rgba(14,16,15,0.86)] hover:bg-[#252824] border border-[#3a362e] text-[#f3efe6] cursor-pointer"
+              className="w-8 h-8 flex items-center justify-center tf2-btn-taupe cursor-pointer"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
                 <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
@@ -795,12 +803,11 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
             </button>
           </div>
 
-          <div className="bg-[rgba(14,16,15,0.84)] border border-[#3a362e] p-1.5 sm:p-2.5 flex items-center gap-2 sm:gap-3">
-            {/* O Bairro 6-Zone + 3x3 Sector Minimap */}
+          <div className="tf2-hud-plaque p-1.5 sm:p-2 flex items-center gap-2">
             <svg
               data-hud-minimap="true"
               viewBox="0 0 96 96"
-              className="w-16 h-16 sm:w-22 sm:h-22 bg-[#171917] border border-[#2f2c25]"
+              className="w-16 h-16 sm:w-22 sm:h-22 bg-[#1a1714] border border-[#4d453c]"
               aria-label="Minimapa de O Bairro"
             >
               {hud.sectors.map((s) => {
@@ -811,7 +818,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                     ? palette.hazardFill
                     : s.status === 'warning'
                       ? palette.warningFill
-                      : 'rgba(42,46,42,0.42)';
+                      : 'rgba(66, 84, 58, 0.35)';
                 return (
                   <rect
                     key={s.id}
@@ -820,26 +827,21 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                     width={30}
                     height={30}
                     fill={fill}
-                    stroke="#2b2d29"
+                    stroke="#3a332b"
                     strokeWidth="0.7"
                   />
                 );
               })}
 
-              {/* Mata/Colina NW greenery tint */}
-              <rect x={2} y={2} width={mapCoord(-18)} height={mapCoord(-26)} fill="rgba(34, 84, 46, 0.35)" />
+              <rect x={2} y={2} width={mapCoord(-18)} height={mapCoord(-26)} fill="rgba(77, 138, 61, 0.42)" />
+              <rect x={1} y={mapCoord(42)} width={94} height={96 - mapCoord(42)} fill="rgba(38, 148, 196, 0.8)" />
+              <ellipse cx={mapCoord(62)} cy={mapCoord(68)} rx={9} ry={7} fill="#69a84f" stroke="#d8c3a5" strokeWidth="0.6" />
+              <rect x={mapCoord(0) - 3.5} y={mapCoord(40)} width={7} height={15} fill="#cfc4ae" />
 
-              {/* Southern River & Lake + East Island + Stone Bridge */}
-              <rect x={1} y={mapCoord(42)} width={94} height={96 - mapCoord(42)} fill="rgba(22, 92, 138, 0.78)" />
-              <ellipse cx={mapCoord(62)} cy={mapCoord(68)} rx={9} ry={7} fill="#3f4b38" stroke="#8b7d65" strokeWidth="0.6" />
-              <rect x={mapCoord(0) - 3.5} y={mapCoord(40)} width={7} height={15} fill="#9c8b74" />
+              <line x1={mapCoord(0)} y1={4} x2={mapCoord(0)} y2={mapCoord(42)} stroke="#484e57" strokeWidth="2.2" />
+              <line x1={4} y1={mapCoord(0)} x2={92} y2={mapCoord(0)} stroke="#484e57" strokeWidth="2.2" />
+              <circle cx={mapCoord(0)} cy={mapCoord(2)} r={6.5} fill="rgba(207, 196, 174, 0.55)" />
 
-              {/* Roads & Central Plaza */}
-              <line x1={mapCoord(0)} y1={4} x2={mapCoord(0)} y2={mapCoord(42)} stroke="#44403c" strokeWidth="2.2" />
-              <line x1={4} y1={mapCoord(0)} x2={92} y2={mapCoord(0)} stroke="#44403c" strokeWidth="2.2" />
-              <circle cx={mapCoord(0)} cy={mapCoord(2)} r={6.5} fill="rgba(120, 113, 108, 0.45)" />
-
-              {/* Minimap Blips */}
               {hud.blips.map((b, idx) => {
                 const mx = mapCoord(b.x);
                 const my = mapCoord(b.z);
@@ -900,16 +902,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                   );
                 }
                 if (b.kind === 'vehicle') {
-                  return (
-                    <rect
-                      key={idx}
-                      x={mx - 1.5}
-                      y={my - 1.1}
-                      width={3}
-                      height={2.2}
-                      fill="#cbd5e1"
-                    />
-                  );
+                  return <rect key={idx} x={mx - 1.5} y={my - 1.1} width={3} height={2.2} fill="#e2e8f0" />;
                 }
                 if (b.kind === 'intel') {
                   return (
@@ -921,16 +914,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                   );
                 }
                 if (b.kind === 'merchant') {
-                  return (
-                    <rect
-                      key={idx}
-                      x={mx - 2.2}
-                      y={my - 2.2}
-                      width={4.4}
-                      height={4.4}
-                      fill={palette.merchant}
-                    />
-                  );
+                  return <rect key={idx} x={mx - 2.2} y={my - 2.2} width={4.4} height={4.4} fill={palette.merchant} />;
                 }
                 if (b.kind === 'airdrop') {
                   return <circle key={idx} cx={mx} cy={my} r={2.8} fill="#fbbf24" stroke="#111210" strokeWidth="0.6" />;
@@ -961,32 +945,29 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
               />
             </svg>
 
-            <div className="text-right font-mono-num">
-              <div className="text-[10px] sm:text-[11px] text-[#a8a295]">
-                D{hud.dayCount} · {hud.isNight ? 'NOITE' : 'DIA'}
+            {/* Compact mobile stats beside minimap */}
+            <div className="md:hidden text-right font-mono-num">
+              <div className="text-[10px] text-[#c9bfa9]">D{hud.dayCount}</div>
+              <div className="font-display font-bold text-base text-[#ece5d3] leading-tight">{clockStr}</div>
+              <div className="text-[10px] text-[#e87d2f] font-bold">
+                Vivos {hud.survivorsAlive}/{hud.totalSurvivors}
               </div>
-              <div className="font-display font-bold text-base sm:text-xl text-[#f3efe6] leading-tight">
-                {clockStr}
-              </div>
-              <div className="text-[11px] sm:text-xs text-[#f59e0b] font-semibold mt-0.5 sm:mt-1">
-                Vivos: {hud.survivorsAlive}/{hud.totalSurvivors}
-              </div>
-              <div className="text-[10px] sm:text-[11px] text-[#d6cfc0]">Abates: {hud.kills}</div>
+              <div className="text-[10px] text-[#88b566]">Abates {hud.kills}</div>
             </div>
           </div>
 
-          {/* Kill Feed */}
+          {/* TF2 Cream Kill-Feed Ribbons */}
           {hud.killFeed.length > 0 && (
-            <div className="hidden sm:flex flex-col items-end gap-1 max-w-[240px]">
+            <div className="hidden sm:flex flex-col items-end gap-1 max-w-[260px]">
               {hud.killFeed.map((entry) => (
                 <div
                   key={entry.id}
-                  className={`px-2.5 py-0.5 text-[11px] bg-[rgba(14,16,15,0.82)] border border-[#3a362e] ${
+                  className={`px-2.5 py-1 text-[11px] font-bold bg-[#ece5d3] text-[#26221e] border border-[#7c7062] border-l-4 shadow-md ${
                     entry.tone === 'danger'
-                      ? 'text-[#f87171]'
+                      ? 'border-l-[#b8383b]'
                       : entry.tone === 'gold'
-                        ? 'text-[#fbbf24]'
-                        : 'text-[#d6cfc0]'
+                        ? 'border-l-[#cf6a32]'
+                        : 'border-l-[#5885a2]'
                   }`}
                 >
                   {entry.text}
@@ -999,12 +980,12 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
 
       {/* Compact Mobile Mission Banner */}
       {hud.missionProgress && (
-        <div className="md:hidden mx-auto w-full max-w-sm bg-[rgba(14,16,15,0.88)] border border-[#d97706] px-2.5 py-1 text-center">
-          <div className="text-[10px] font-bold text-[#fbbf24]">
+        <div className="md:hidden mx-auto w-full max-w-sm tf2-hud-plaque px-2.5 py-1 text-center">
+          <div className="text-[10px] font-bold text-[#f4a261]">
             {hud.missionProgress.sceneTitle} ({Math.min(hud.missionProgress.sceneIndex + 1, hud.missionProgress.totalScenes)}/
             {hud.missionProgress.totalScenes})
           </div>
-          <div className="text-[10px] text-[#e7e1d3] leading-snug">{hud.missionProgress.objectiveText}</div>
+          <div className="text-[10px] text-[#ece5d3] leading-snug">{hud.missionProgress.objectiveText}</div>
         </div>
       )}
 
@@ -1012,13 +993,13 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
       {hud.pendingChoice && (
         <div
           data-mission-choice-modal="true"
-          className="pointer-events-auto mx-auto my-auto w-full max-w-lg bg-[rgba(16,18,16,0.96)] border-2 border-[#f59e0b] p-5 shadow-2xl"
+          className="pointer-events-auto mx-auto my-auto w-full max-w-lg tf2-panel p-5"
         >
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#f59e0b]">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[#e87d2f]">
             {hud.pendingChoice.speaker}
           </div>
-          <h3 className="font-display font-bold text-2xl text-[#f3efe6] mt-0.5">{hud.pendingChoice.title}</h3>
-          <p className="text-xs sm:text-sm text-[#d6cfc0] mt-1.5 mb-4">{hud.pendingChoice.description}</p>
+          <h3 className="font-display font-bold text-2xl text-[#ece5d3] mt-0.5">{hud.pendingChoice.title}</h3>
+          <p className="text-xs sm:text-sm text-[#d6cebc] mt-1.5 mb-4">{hud.pendingChoice.description}</p>
           <div className="space-y-2">
             {hud.pendingChoice.options.map((opt) => (
               <button
@@ -1026,45 +1007,45 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
                 type="button"
                 data-choice-option={opt.id}
                 onClick={() => onSelectChoice(opt.id)}
-                className="w-full p-3 text-left bg-[#1d201d] hover:bg-[#2a2417] border border-[#3a362e] hover:border-[#f59e0b] transition-colors cursor-pointer"
+                className="w-full p-3 text-left tf2-inset hover:bg-[#36291d] hover:border-[#cf6a32] transition-colors cursor-pointer"
               >
-                <div className="text-xs sm:text-sm font-bold text-[#fbbf24]">{opt.label}</div>
-                <div className="text-[11px] text-[#cfc8b8] mt-0.5">{opt.subtitle}</div>
+                <div className="text-xs sm:text-sm font-bold text-[#f4a261]">{opt.label}</div>
+                <div className="text-[11px] text-[#c9bfa9] mt-0.5">{opt.subtitle}</div>
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* BOTTOM AREA: Dialogue + Gancho Badge + Vehicle/Boat Dash + Reload + Prompt + Weapon Bar + Touch */}
+      {/* BOTTOM AREA */}
       <div className="flex flex-col items-center gap-1.5 sm:gap-2">
         {hud.activeDialogue && (
           <div
             data-hud-dialogue="true"
-            className="bg-[rgba(14,16,15,0.92)] border border-[#38bdf8] px-4 py-2 max-w-md text-center"
+            className="tf2-hud-plaque border-[#5885a2] px-4 py-2 max-w-md text-center"
           >
-            <div className="text-[10px] font-bold uppercase tracking-wider text-[#38bdf8]">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#85b2d4]">
               {hud.activeDialogue.speaker} · {hud.activeDialogue.role}
             </div>
-            <div className="text-xs sm:text-sm text-[#f3efe6] mt-0.5">“{hud.activeDialogue.line}”</div>
+            <div className="text-xs sm:text-sm text-[#ece5d3] mt-0.5">“{hud.activeDialogue.line}”</div>
           </div>
         )}
 
         {isDriving && hud.vehicleName && (
           <div
             data-hud-vehicle="true"
-            className="bg-[rgba(14,16,15,0.9)] border border-[#f59e0b] px-3.5 py-1.5 min-w-[245px]"
+            className="tf2-hud-plaque border-[#cf6a32] px-3.5 py-1.5 min-w-[245px]"
           >
             <div className="flex items-center justify-between gap-3 text-xs font-mono-num">
-              <span className="font-bold text-[#fbbf24]">{hud.vehicleName}</span>
-              <span data-hud-speed="true" className="text-[#f3efe6] font-bold text-sm">
+              <span className="font-bold text-[#f4a261]">{hud.vehicleName}</span>
+              <span data-hud-speed="true" className="text-[#ece5d3] font-bold text-sm">
                 {hud.vehicleSpeedKmh} km/h
               </span>
-              <span className="text-[#38bdf8]">Comb. {hud.vehicleFuel}%</span>
+              <span className="text-[#85b2d4]">Comb. {hud.vehicleFuel}%</span>
             </div>
-            <div className="mt-1 h-1.5 bg-[#1c1f1d] overflow-hidden">
+            <div className="mt-1 h-1.5 bg-[#1a1714] overflow-hidden">
               <div
-                className={`h-full ${vehHpPct > 40 ? 'bg-[#22c55e]' : vehHpPct > 20 ? 'bg-[#f59e0b]' : 'bg-[#ef4444]'}`}
+                className={`h-full ${vehHpPct > 40 ? 'bg-[#689a49]' : vehHpPct > 20 ? 'bg-[#e87d2f]' : 'bg-[#b8383b]'}`}
                 style={{ width: `${vehHpPct}%` }}
               />
             </div>
@@ -1072,14 +1053,14 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         )}
 
         {hud.reloading && (
-          <div className="bg-[rgba(14,16,15,0.9)] border border-[#38bdf8] px-3 py-1 min-w-[190px]">
-            <div className="flex items-center justify-between text-[10px] font-mono-num font-bold text-[#bae6fd] mb-1">
+          <div className="tf2-hud-plaque border-[#5885a2] px-3 py-1 min-w-[190px]">
+            <div className="flex items-center justify-between text-[10px] font-mono-num font-bold text-[#ece5d3] mb-1">
               <span>RECARREGANDO {activeWeaponDef.name.toUpperCase()}</span>
               <span>{Math.round(hud.reloadProgress * 100)}%</span>
             </div>
-            <div className="h-1 bg-[#1e293b] overflow-hidden">
+            <div className="h-1.5 bg-[#1a1714] overflow-hidden">
               <div
-                className="h-full bg-[#38bdf8]"
+                className="h-full bg-[#5885a2]"
                 style={{ width: `${Math.min(100, Math.round(hud.reloadProgress * 100))}%` }}
               />
             </div>
@@ -1089,7 +1070,7 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
         {hud.nearbyPrompt && (
           <div
             data-hud-prompt="true"
-            className="bg-[rgba(14,16,15,0.92)] border border-[#f59e0b] px-3.5 py-1.5 text-[11px] sm:text-sm font-semibold text-[#fbbf24] text-center"
+            className="tf2-hud-plaque border-[#cf6a32] px-3.5 py-1.5 text-[11px] sm:text-sm font-bold text-[#f4a261] text-center"
           >
             {hud.nearbyPrompt}
             {hud.beaconProgress > 0 && (
@@ -1098,38 +1079,23 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           </div>
         )}
 
-        {/* Gancho de Sucata Status Pill (visible on foot) */}
-        {!isDriving && (
+        {/* Mobile Gancho pill above weapon dock */}
+        {!isDriving && isTouchVisible && (
           <div
             data-hud-gancho="true"
-            className="bg-[rgba(14,16,15,0.86)] border border-[#0284c7] px-3 py-1 text-[10px] sm:text-xs font-mono-num flex items-center gap-2.5 text-[#e0f2fe]"
+            className="md:hidden tf2-hud-plaque border-[#5885a2] px-2.5 py-0.5 text-[10px] font-mono-num flex items-center gap-2 text-[#ece5d3]"
           >
-            <span className="font-bold text-[#38bdf8]">
-              Gancho [{getKeyDisplayLabel(kb.gancho)}]
-            </span>
-            <span className={ganchoReady ? 'text-[#4ade80] font-bold' : 'text-[#fbbf24]'}>
+            <span className="font-bold text-[#85b2d4]">Gancho [{getKeyDisplayLabel(kb.gancho)}]</span>
+            <span className={ganchoReady ? 'text-[#88b566] font-bold' : 'text-[#f4a261]'}>
               {ganchoReady ? 'Pronto' : `${hud.ganchoCooldown.toFixed(1)}s`}
             </span>
-            <span className="text-[#94a3b8]">·</span>
-            <span>
-              Modo [{getKeyDisplayLabel(kb.ganchoMode)}]:{' '}
-              <strong className="text-[#f3efe6]">
-                {hud.ganchoMode === 'pull_self' ? 'Puxar-se' : 'Puxar Alvo'}
-              </strong>
-            </span>
-            {hud.ganchoTargetLabel && (
-              <>
-                <span className="text-[#94a3b8]">·</span>
-                <span className="text-[#fbbf24] truncate max-w-[140px]">Alvo: {hud.ganchoTargetLabel}</span>
-              </>
-            )}
+            <span>· {hud.ganchoMode === 'pull_self' ? 'Puxar-se' : 'Puxar Alvo'}</span>
           </div>
         )}
 
         {isTouchVisible ? (
           <>
             <div className="lg:hidden w-full flex justify-center">{weaponDock}</div>
-
             <div className="w-full flex items-end justify-between gap-2 sm:gap-4">
               {isDriving ? drivingLeftCluster : leftTouchCluster}
               <div className="hidden lg:flex justify-center">{weaponDock}</div>
@@ -1138,14 +1104,85 @@ export const HudOverlay: React.FC<HudOverlayProps> = ({
           </>
         ) : (
           <div className="w-full flex items-end justify-between gap-3">
-            <div className="hidden md:block text-xs text-[#cfc8b8] bg-[rgba(14,16,15,0.8)] border border-[#3a362e] px-3 py-2 font-mono-num">
-              Sucata {hud.scrap} · Mad. {hud.wood} · Kits [{getKeyDisplayLabel(kb.heal)}] {hud.medkits} · Arm. [{getKeyDisplayLabel(kb.trap)}] {hud.traps}
+            {/* BOTTOM-LEFT: Authentic TF2 Cross Health Plaque */}
+            <div className="hidden md:flex tf2-hud-plaque px-3 py-2 items-center gap-3 shrink-0">
+              <svg viewBox="0 0 60 60" className="w-12 h-12 shrink-0" aria-hidden="true">
+                <defs>
+                  <clipPath id="tf2-health-cross-clip">
+                    <path d="M21 6 H39 V21 H54 V39 H39 V54 H21 V39 H6 V21 H21 Z" />
+                  </clipPath>
+                </defs>
+                {/* Casing */}
+                <path
+                  d="M20 4 H40 V20 H56 V40 H40 V56 H20 V40 H4 V20 H20 Z"
+                  fill="#1a1714"
+                  stroke="#7c7062"
+                  strokeWidth="2.5"
+                />
+                {/* Ghost trail & live fill */}
+                <g clipPath="url(#tf2-health-cross-clip)">
+                  <rect x="6" y="6" width="48" height="48" fill="#2c2621" />
+                  <rect
+                    x="6"
+                    y={54 - (ghostPct / 100) * 48}
+                    width="48"
+                    height={(ghostPct / 100) * 48}
+                    fill="#cf6a32"
+                    opacity="0.55"
+                  />
+                  <rect
+                    x="6"
+                    y={crossFillTop}
+                    width="48"
+                    height={54 - crossFillTop}
+                    fill={crossFillColor}
+                  />
+                </g>
+              </svg>
+
+              <div className="min-w-[82px]">
+                <div className="font-display font-extrabold text-4xl leading-none text-[#ece5d3] font-mono-num">
+                  {hud.hp}
+                </div>
+                <div className="text-[10px] font-mono-num text-[#c9bfa9] mb-1">
+                  VIDA / {hud.maxHp}
+                </div>
+                <div className="h-1.5 w-full bg-[#1a1714] border border-[#4d453c] overflow-hidden">
+                  <div className="h-full bg-[#5885a2]" style={{ width: `${stamPct}%` }} />
+                </div>
+              </div>
             </div>
 
             {weaponDock}
 
-            <div className="hidden md:block text-xs text-[#cfc8b8] bg-[rgba(14,16,15,0.8)] border border-[#3a362e] px-3 py-2 font-mono-num">
-              {pcQuickHint}
+            {/* BOTTOM-RIGHT: Authentic TF2 Ammo & Gancho Plaque */}
+            <div className="hidden md:flex tf2-hud-plaque px-3.5 py-2 flex-col items-end justify-center shrink-0 min-w-[175px]">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display font-extrabold text-3xl leading-none text-[#ece5d3] font-mono-num">
+                  {activeWeaponDef.magSize > 0 ? hud.mag : '∞'}
+                </span>
+                {activeWeaponDef.magSize > 0 && (
+                  <span className="font-display font-bold text-lg leading-none text-[#c9bfa9] font-mono-num">
+                    /{hud.reserveAmmo}
+                  </span>
+                )}
+              </div>
+              <div className="text-[11px] font-bold uppercase tracking-wide text-[#f4a261] mt-0.5">
+                {activeWeaponDef.name}
+              </div>
+              {!isDriving && (
+                <div
+                  data-hud-gancho="true"
+                  className="mt-1 pt-1 border-t border-[#4d453c] w-full flex items-center justify-end gap-2 text-[10px] font-mono-num text-[#ece5d3]"
+                >
+                  <span className={ganchoReady ? 'text-[#88b566] font-bold' : 'text-[#f4a261]'}>
+                    Gancho [{getKeyDisplayLabel(kb.gancho)}]: {ganchoReady ? 'Pronto' : `${hud.ganchoCooldown.toFixed(1)}s`}
+                  </span>
+                  <span className="text-[#85b2d4]">
+                    [{getKeyDisplayLabel(kb.ganchoMode)}] {hud.ganchoMode === 'pull_self' ? 'Puxar' : 'Alvo'}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         )}

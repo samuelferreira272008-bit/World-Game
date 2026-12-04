@@ -6,6 +6,8 @@ export type MissionRoute = 'escape' | 'champion' | 'world';
 
 export type CameraMode = 'tps' | 'tactical';
 
+export type ModelPackId = 'polyfork' | 'kaykit';
+
 export type WeaponId = 'machete' | 'pistol' | 'rifle' | 'sniper' | 'grenade';
 
 export interface WeaponDef {
@@ -282,6 +284,7 @@ export interface AccessibilitySettings {
   colorblindMode: ColorblindMode;
   assistedAim: boolean;
   cameraMode: CameraMode;
+  modelPack: ModelPackId;
   touchControls: 'auto' | 'on' | 'off';
   touchAutoFire: boolean;
   touchScale: number; // 0.85..1.35

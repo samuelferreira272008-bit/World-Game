@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/world/world_builder.gd" id="2_world"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/systems/mission_manager.gd" id="4_mission"]
+[ext_resource type="PackedScene" path="res://scenes/title_menu.tscn" id="5_title"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+
+[sub_resource type="Environment" id="Environment_bairro"]
+background_mode = 1
+background_color = Color(0.52, 0.8, 0.96, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.95, 0.96, 1, 1)
+ambient_light_energy = 0.72
+fog_enabled = true
+fog_light_color = Color(0.64, 0.85, 0.98, 1)
+fog_density = 0.0032
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldBuilder" type="Node3D" parent="."]
+script = ExtResource("2_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldBuilder"]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 30, 55, 25)
+light_color = Color(1, 0.97, 0.9, 1)
+light_energy = 1.65
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="WorldBuilder"]
+environment = SubResource("Environment_bairro")
+
+[node name="Geometry" type="Node3D" parent="WorldBuilder"]
+
+[node name="Entities" type="Node3D" parent="WorldBuilder"]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.3, 14)
+
+[node name="MissionManager" type="Node" parent="."]
+script = ExtResource("4_mission")
+
+[node name="TitleCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.98, 0.19, 0, -0.19, 0.98, -8.2, 2.05, 20.5)
+fov = 52.0
+
+[node name="TitleLayer" type="CanvasLayer" parent="."]
+
+[node name="TitleMenu" parent="TitleLayer" instance=ExtResource("5_title")]
+
+[node name="HudLayer" parent="." instance=ExtResource("6_hud")]
+visible = false

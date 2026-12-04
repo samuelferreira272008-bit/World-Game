@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTF, GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { BotArchetype } from './types';
+import { BotArchetype, ModelPackId } from './types';
 
 export type PolyforkSlot =
   | 'player'
@@ -12,6 +12,11 @@ export type PolyforkSlot =
   | 'npc_police'
   | 'npc_civilian_a'
   | 'npc_civilian_b'
+  | 'kaykit_player'
+  | 'kaykit_knight'
+  | 'kaykit_barbarian'
+  | 'kaykit_mage'
+  | 'kaykit_rogue'
   | 'veh_police'
   | 'veh_sedan'
   | 'veh_taxi'
@@ -28,9 +33,19 @@ export type PolyforkSlot =
   | 'traffic_light'
   | 'furniture_sofa'
   | 'furniture_table'
+  | 'kaykit_couch'
+  | 'kaykit_table'
+  | 'kaykit_bed'
+  | 'kaykit_lamp'
+  | 'kaykit_bench'
+  | 'kaykit_streetlight'
+  | 'kaykit_watertower'
   | 'kenney_building'
   | 'kenney_garage'
   | 'kenney_fountain'
+  | 'kenney_cloud'
+  | 'kenney_trees_tall'
+  | 'kenney_truck'
   | 'crate'
   | 'supply_crate'
   | 'barrel'
@@ -55,6 +70,8 @@ export interface PolyforkAssetSpec {
   clips: string[];
   credit: string;
   localUrl: string;
+  sourcePack?: 'polyfork' | 'kaykit' | 'kenney';
+  onDemandOnly?: boolean;
 }
 
 export const POLYFORK_ASSETS: PolyforkAssetSpec[] = [
@@ -576,13 +593,266 @@ export const POLYFORK_ASSETS: PolyforkAssetSpec[] = [
     credit: 'Capture Trap by Polyfork (https://polyfork.dev/asset/capture-trap-7b2ca6), CC BY 4.0',
     localUrl: '/models/capture-trap-7b2ca6.glb',
   },
+  // KayKit Adventures Characters (On-Demand / Pack Alternativo Godot)
+  {
+    slot: 'kaykit_player',
+    id: 'kaykit-rogue-hooded',
+    title: 'KayKit Rogue Hooded (Vega)',
+    kit: 'KayKit Character Pack Adventures 1.0',
+    category: 'character',
+    roleLabel: 'Vega · Skin KayKit Encapuzada',
+    triangles: 4200,
+    hasSkeleton: true,
+    sizeM: { x: 1.3, y: 2.0, z: 0.7 },
+    clips: ['Idle', 'Walking_A', 'Running_A'],
+    credit: 'KayKit Character Pack Adventures by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-chars/Rogue_Hooded.glb',
+    sourcePack: 'kaykit',
+    onDemandOnly: true,
+  },
+  {
+    slot: 'kaykit_knight',
+    id: 'kaykit-knight',
+    title: 'KayKit Knight',
+    kit: 'KayKit Character Pack Adventures 1.0',
+    category: 'character',
+    roleLabel: 'Segurança da Torre (Pack KayKit)',
+    triangles: 4800,
+    hasSkeleton: true,
+    sizeM: { x: 1.4, y: 2.1, z: 0.8 },
+    clips: ['Idle', 'Walking_A', 'Running_A'],
+    credit: 'KayKit Character Pack Adventures by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-chars/Knight.glb',
+    sourcePack: 'kaykit',
+    onDemandOnly: true,
+  },
+  {
+    slot: 'kaykit_barbarian',
+    id: 'kaykit-barbarian',
+    title: 'KayKit Barbarian',
+    kit: 'KayKit Character Pack Adventures 1.0',
+    category: 'character',
+    roleLabel: 'Arquétipo Caçador (Pack KayKit)',
+    triangles: 4600,
+    hasSkeleton: true,
+    sizeM: { x: 1.45, y: 2.1, z: 0.8 },
+    clips: ['Idle', 'Walking_A', 'Running_A'],
+    credit: 'KayKit Character Pack Adventures by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-chars/Barbarian.glb',
+    sourcePack: 'kaykit',
+    onDemandOnly: true,
+  },
+  {
+    slot: 'kaykit_mage',
+    id: 'kaykit-mage',
+    title: 'KayKit Mage',
+    kit: 'KayKit Character Pack Adventures 1.0',
+    category: 'character',
+    roleLabel: 'Mercador & Contato (Pack KayKit)',
+    triangles: 4300,
+    hasSkeleton: true,
+    sizeM: { x: 1.35, y: 2.05, z: 0.75 },
+    clips: ['Idle', 'Walking_A', 'Running_A'],
+    credit: 'KayKit Character Pack Adventures by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-chars/Mage.glb',
+    sourcePack: 'kaykit',
+    onDemandOnly: true,
+  },
+  {
+    slot: 'kaykit_rogue',
+    id: 'kaykit-rogue',
+    title: 'KayKit Rogue',
+    kit: 'KayKit Character Pack Adventures 1.0',
+    category: 'character',
+    roleLabel: 'Fantasma, Camper & Loot-goblin (Pack KayKit)',
+    triangles: 4100,
+    hasSkeleton: true,
+    sizeM: { x: 1.3, y: 2.0, z: 0.7 },
+    clips: ['Idle', 'Walking_A', 'Running_A'],
+    credit: 'KayKit Character Pack Adventures by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-chars/Rogue.glb',
+    sourcePack: 'kaykit',
+    onDemandOnly: true,
+  },
+  // KayKit Furniture & City Props + Kenney World Upgrades (Preloaded Offline)
+  {
+    slot: 'kaykit_couch',
+    id: 'kaykit-couch',
+    title: 'KayKit Sofá Residencial',
+    kit: 'KayKit Furniture Bits 1.0',
+    category: 'prop',
+    roleLabel: 'Sofá de Interior (KayKit)',
+    triangles: 520,
+    hasSkeleton: false,
+    sizeM: { x: 2.1, y: 0.95, z: 1.05 },
+    clips: [],
+    credit: 'KayKit Furniture Bits by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-furniture/couch.gltf',
+    sourcePack: 'kaykit',
+  },
+  {
+    slot: 'kaykit_table',
+    id: 'kaykit-table-medium',
+    title: 'KayKit Mesa Média',
+    kit: 'KayKit Furniture Bits 1.0',
+    category: 'prop',
+    roleLabel: 'Mesa de Interior (KayKit)',
+    triangles: 320,
+    hasSkeleton: false,
+    sizeM: { x: 1.4, y: 0.78, z: 0.9 },
+    clips: [],
+    credit: 'KayKit Furniture Bits by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-furniture/table_medium.gltf',
+    sourcePack: 'kaykit',
+  },
+  {
+    slot: 'kaykit_bed',
+    id: 'kaykit-bed-single',
+    title: 'KayKit Cama Safehouse',
+    kit: 'KayKit Furniture Bits 1.0',
+    category: 'prop',
+    roleLabel: 'Cama de Interior / Safehouse (KayKit)',
+    triangles: 580,
+    hasSkeleton: false,
+    sizeM: { x: 1.3, y: 0.9, z: 2.1 },
+    clips: [],
+    credit: 'KayKit Furniture Bits by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-furniture/bed_single_A.gltf',
+    sourcePack: 'kaykit',
+  },
+  {
+    slot: 'kaykit_lamp',
+    id: 'kaykit-lamp-standing',
+    title: 'KayKit Abajur de Piso',
+    kit: 'KayKit Furniture Bits 1.0',
+    category: 'prop',
+    roleLabel: 'Luminária Interativa (KayKit)',
+    triangles: 360,
+    hasSkeleton: false,
+    sizeM: { x: 0.55, y: 1.75, z: 0.55 },
+    clips: [],
+    credit: 'KayKit Furniture Bits by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-furniture/lamp_standing.gltf',
+    sourcePack: 'kaykit',
+  },
+  {
+    slot: 'kaykit_bench',
+    id: 'kaykit-city-bench',
+    title: 'KayKit Banco da Praça',
+    kit: 'KayKit City Builder Bits 1.0',
+    category: 'prop',
+    roleLabel: 'Banco da Praça Central (KayKit)',
+    triangles: 280,
+    hasSkeleton: false,
+    sizeM: { x: 1.9, y: 0.9, z: 0.7 },
+    clips: [],
+    credit: 'KayKit City Builder Bits by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-city/bench.gltf',
+    sourcePack: 'kaykit',
+  },
+  {
+    slot: 'kaykit_streetlight',
+    id: 'kaykit-city-streetlight',
+    title: 'KayKit Poste de Rua',
+    kit: 'KayKit City Builder Bits 1.0',
+    category: 'prop',
+    roleLabel: 'Iluminação Urbana do Bairro (KayKit)',
+    triangles: 340,
+    hasSkeleton: false,
+    sizeM: { x: 0.9, y: 4.1, z: 0.9 },
+    clips: [],
+    credit: 'KayKit City Builder Bits by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-city/streetlight.gltf',
+    sourcePack: 'kaykit',
+  },
+  {
+    slot: 'kaykit_watertower',
+    id: 'kaykit-city-watertower',
+    title: 'KayKit Caixa d’Água Industrial',
+    kit: 'KayKit City Builder Bits 1.0',
+    category: 'building',
+    roleLabel: 'Marco da Zona Industrial (KayKit)',
+    triangles: 620,
+    hasSkeleton: false,
+    sizeM: { x: 3.8, y: 6.4, z: 3.8 },
+    clips: [],
+    credit: 'KayKit City Builder Bits by Kay Lousberg, CC0',
+    localUrl: '/models/packs/kaykit-city/watertower.gltf',
+    sourcePack: 'kaykit',
+  },
+  {
+    slot: 'kenney_cloud',
+    id: 'kenney-fps-cloud',
+    title: 'Kenney Low-Poly Cloud',
+    kit: 'Kenney Starter Kit FPS',
+    category: 'prop',
+    roleLabel: 'Nuvem Low-Poly do Céu (Kenney)',
+    triangles: 140,
+    hasSkeleton: false,
+    sizeM: { x: 5.0, y: 2.0, z: 3.2 },
+    clips: [],
+    credit: 'Starter Kit FPS by Kenney (https://kenney.nl/assets), CC0',
+    localUrl: '/models/packs/kenney/cloud.glb',
+    sourcePack: 'kenney',
+  },
+  {
+    slot: 'kenney_trees_tall',
+    id: 'kenney-grass-trees-tall',
+    title: 'Kenney Park Trees',
+    kit: 'Kenney Starter Kit City Builder',
+    category: 'prop',
+    roleLabel: 'Árvores Ornamentais da Praça (Kenney)',
+    triangles: 260,
+    hasSkeleton: false,
+    sizeM: { x: 2.8, y: 3.8, z: 2.8 },
+    clips: [],
+    credit: 'Starter Kit City Builder by Kenney (https://kenney.nl/assets), CC0',
+    localUrl: '/models/packs/kenney/grass-trees-tall.glb',
+    sourcePack: 'kenney',
+  },
+  {
+    slot: 'kenney_truck',
+    id: 'kenney-truck-red',
+    title: 'Kenney Cargo Truck',
+    kit: 'Kenney Starter Kit Racing',
+    category: 'vehicle',
+    roleLabel: 'Caminhão Auxiliar Industrial (Kenney)',
+    triangles: 540,
+    hasSkeleton: false,
+    sizeM: { x: 2.1, y: 2.2, z: 4.8 },
+    clips: [],
+    credit: 'Starter Kit Racing by Kenney (https://kenney.nl/assets), CC0',
+    localUrl: '/models/packs/kenney/vehicle-truck-red.glb',
+    sourcePack: 'kenney',
+  },
 ];
 
 export const POLYFORK_SPEC_BY_SLOT = new Map<PolyforkSlot, PolyforkAssetSpec>(
   POLYFORK_ASSETS.map((spec) => [spec.slot, spec]),
 );
 
-export function getCharacterSlotForRole(role: 'player' | BotArchetype): PolyforkSlot {
+export function getCharacterSlotForRole(
+  role: 'player' | BotArchetype,
+  pack: ModelPackId = 'polyfork',
+): PolyforkSlot {
+  if (pack === 'kaykit') {
+    switch (role) {
+      case 'player':
+        return 'kaykit_player';
+      case 'seguranca':
+        return 'kaykit_knight';
+      case 'cacador':
+        return 'kaykit_barbarian';
+      case 'mercador':
+      case 'contato':
+        return 'kaykit_mage';
+      case 'fantasma':
+      case 'camper':
+      case 'loot_goblin':
+      default:
+        return 'kaykit_rogue';
+    }
+  }
   switch (role) {
     case 'player':
       return 'player';
@@ -616,48 +886,69 @@ export class PolyforkAssetLibrary {
   private cachedGeometries = new Set<THREE.BufferGeometry>();
   private cachedMaterials = new Set<THREE.Material>();
   private loadingPromise: Promise<void> | null = null;
+  private packLoadingPromises = new Map<ModelPackId, Promise<void>>();
   public loadedCount = 0;
   public readonly totalCount = POLYFORK_ASSETS.length;
+
+  private loadSpec(
+    spec: PolyforkAssetSpec,
+    castShadow: boolean,
+    onEachLoaded?: (slot: PolyforkSlot, lib: PolyforkAssetLibrary) => void,
+  ): Promise<void> {
+    if (this.cache.has(spec.slot)) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      this.loader.load(
+        spec.localUrl,
+        (gltf) => {
+          gltf.scene.traverse((obj) => {
+            if ((obj as THREE.Mesh).isMesh) {
+              const mesh = obj as THREE.Mesh;
+              mesh.castShadow = castShadow && spec.slot !== 'bush' && spec.slot !== 'trap' && spec.slot !== 'kenney_cloud';
+              mesh.receiveShadow = spec.slot !== 'kenney_cloud';
+              if (mesh.geometry) this.cachedGeometries.add(mesh.geometry);
+              if (Array.isArray(mesh.material)) {
+                mesh.material.forEach((m) => this.cachedMaterials.add(m));
+              } else if (mesh.material) {
+                this.cachedMaterials.add(mesh.material);
+              }
+            }
+          });
+          this.cache.set(spec.slot, gltf);
+          this.loadedCount++;
+          onEachLoaded?.(spec.slot, this);
+          resolve();
+        },
+        undefined,
+        () => {
+          resolve();
+        },
+      );
+    });
+  }
 
   public preloadAll(castShadow: boolean, onEachLoaded?: (slot: PolyforkSlot, lib: PolyforkAssetLibrary) => void): Promise<void> {
     if (this.loadingPromise) return this.loadingPromise;
 
+    const initialSpecs = POLYFORK_ASSETS.filter((spec) => !spec.onDemandOnly);
     this.loadingPromise = Promise.all(
-      POLYFORK_ASSETS.map(
-        (spec) =>
-          new Promise<void>((resolve) => {
-            this.loader.load(
-              spec.localUrl,
-              (gltf) => {
-                gltf.scene.traverse((obj) => {
-                  if ((obj as THREE.Mesh).isMesh) {
-                    const mesh = obj as THREE.Mesh;
-                    mesh.castShadow = castShadow && spec.slot !== 'bush' && spec.slot !== 'trap';
-                    mesh.receiveShadow = true;
-                    if (mesh.geometry) this.cachedGeometries.add(mesh.geometry);
-                    if (Array.isArray(mesh.material)) {
-                      mesh.material.forEach((m) => this.cachedMaterials.add(m));
-                    } else if (mesh.material) {
-                      this.cachedMaterials.add(mesh.material);
-                    }
-                  }
-                });
-                this.cache.set(spec.slot, gltf);
-                this.loadedCount++;
-                onEachLoaded?.(spec.slot, this);
-                resolve();
-              },
-              undefined,
-              () => {
-                // Keep procedural placeholder silently if an asset fails to decode
-                resolve();
-              },
-            );
-          }),
-      ),
+      initialSpecs.map((spec) => this.loadSpec(spec, castShadow, onEachLoaded)),
     ).then(() => undefined);
 
     return this.loadingPromise;
+  }
+
+  public preloadCharacterPack(
+    pack: ModelPackId,
+    castShadow: boolean,
+    onEachLoaded?: (slot: PolyforkSlot, lib: PolyforkAssetLibrary) => void,
+  ): Promise<void> {
+    if (pack === 'polyfork') return this.preloadAll(castShadow, onEachLoaded);
+    const existing = this.packLoadingPromises.get(pack);
+    if (existing) return existing;
+    const specs = POLYFORK_ASSETS.filter((spec) => spec.sourcePack === 'kaykit' && spec.category === 'character');
+    const p = Promise.all(specs.map((spec) => this.loadSpec(spec, castShadow, onEachLoaded))).then(() => undefined);
+    this.packLoadingPromises.set(pack, p);
+    return p;
   }
 
   public isCachedGeometry(geo: THREE.BufferGeometry): boolean {
@@ -764,11 +1055,19 @@ export class PolyforkAssetLibrary {
       mixer = new THREE.AnimationMixer(scene);
       for (const clip of gltf.animations) {
         const lower = clip.name.toLowerCase();
-        if (lower.includes('idle')) {
+        if (lower === 'idle' || lower === 'idle_a' || (!actions.idle && lower.includes('idle'))) {
           actions.idle = mixer.clipAction(clip);
-        } else if (lower.includes('walk')) {
+        } else if (
+          lower === 'walk' ||
+          lower === 'walking_a' ||
+          (!actions.walk && lower.includes('walk') && !lower.includes('back'))
+        ) {
           actions.walk = mixer.clipAction(clip);
-        } else if (lower.includes('run')) {
+        } else if (
+          lower === 'run' ||
+          lower === 'running_a' ||
+          (!actions.run && lower.includes('run'))
+        ) {
           actions.run = mixer.clipAction(clip);
         }
       }
@@ -789,16 +1088,50 @@ export interface PolyforkRemoteAsset {
   has_skeleton: boolean;
   size_m: { x: number; y: number; z: number } | null;
   page: string;
+  localOffline?: boolean;
+}
+
+export function searchLocalAssetCatalog(query: string): PolyforkRemoteAsset[] {
+  const q = query.trim().toLowerCase();
+  const matches = q
+    ? POLYFORK_ASSETS.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.roleLabel.toLowerCase().includes(q) ||
+          item.kit.toLowerCase().includes(q) ||
+          item.id.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q),
+      )
+    : POLYFORK_ASSETS.slice(0, 12);
+
+  return matches.slice(0, 12).map((spec) => ({
+    id: spec.id,
+    title: spec.title,
+    kit: spec.kit,
+    class: `${spec.category} (offline)`,
+    triangles: spec.triangles,
+    has_skeleton: spec.hasSkeleton,
+    size_m: spec.sizeM,
+    page: spec.localUrl,
+    localOffline: true,
+  }));
 }
 
 export async function searchPolyforkCatalog(query: string): Promise<PolyforkRemoteAsset[]> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return searchLocalAssetCatalog(query);
+  }
   const q = encodeURIComponent(query.trim());
   const url = `https://polyfork.dev/api/assets?q=${q}&free=1&fields=compact&limit=12`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Polyfork API HTTP ${res.status}`);
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      return searchLocalAssetCatalog(query);
+    }
+    const data = await res.json();
+    const list = (data.assets || data.results || []) as PolyforkRemoteAsset[];
+    return list.length > 0 ? list.slice(0, 12) : searchLocalAssetCatalog(query);
+  } catch {
+    return searchLocalAssetCatalog(query);
   }
-  const data = await res.json();
-  const list = (data.assets || data.results || []) as PolyforkRemoteAsset[];
-  return list.slice(0, 12);
 }

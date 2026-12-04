@@ -8,7 +8,37 @@ import {
 } from './polyforkAssets';
 import { VEGA_SKINS } from './rules';
 import { ArenaTextures } from './textures';
-import { BotArchetype, BotEmotionalState, VegaSkinId, VehicleKind } from './types';
+import { BotArchetype, BotEmotionalState, ModelPackId, VegaSkinId, VehicleKind } from './types';
+
+function fitModelToBounds(
+  model: THREE.Object3D,
+  targetX: number,
+  targetY: number,
+  targetZ: number,
+  centerXZ = true,
+) {
+  const box = new THREE.Box3().setFromObject(model);
+  const size = new THREE.Vector3();
+  const center = new THREE.Vector3();
+  box.getSize(size);
+  box.getCenter(center);
+
+  const sx = size.x > 0.001 ? targetX / size.x : 1;
+  const sy = size.y > 0.001 ? targetY / size.y : 1;
+  const sz = size.z > 0.001 ? targetZ / size.z : 1;
+  const uniform = Math.min(sx, sy, sz);
+  model.scale.setScalar(uniform);
+
+  model.updateMatrixWorld(true);
+  const scaledBox = new THREE.Box3().setFromObject(model);
+  const scaledCenter = new THREE.Vector3();
+  scaledBox.getCenter(scaledCenter);
+  if (centerXZ) {
+    model.position.x -= scaledCenter.x;
+    model.position.z -= scaledCenter.z;
+  }
+  model.position.y -= scaledBox.min.y;
+}
 
 export interface CharacterMeshRig {
   root: THREE.Group;
@@ -27,6 +57,7 @@ export interface CharacterMeshRig {
   emotionIndicator: THREE.Mesh;
   stunRing: THREE.Mesh;
   isPolyfork: boolean;
+  loadedSlot: PolyforkSlot | null;
   mixer: THREE.AnimationMixer | null;
   actions: Partial<Record<'idle' | 'walk' | 'run', THREE.AnimationAction>>;
   activeClip: 'idle' | 'walk' | 'run' | null;
@@ -122,6 +153,7 @@ export function createCharacterRig(
   polyforkLib?: PolyforkAssetLibrary,
   castShadow = true,
   skinId: VegaSkinId = 'sucateira',
+  modelPack: ModelPackId = 'polyfork',
 ): CharacterMeshRig {
   const root = new THREE.Group();
   const bodyGroup = new THREE.Group();
@@ -245,24 +277,24 @@ export function createCharacterRig(
   }
 
   const contactShadow = new THREE.Mesh(
-    new THREE.CircleGeometry(role === 'seguranca' ? 0.9 : 0.72, 20),
+    new THREE.CircleGeometry(role === 'seguranca' ? 0.78 : 0.62, 20),
     new THREE.MeshBasicMaterial({
       map: textures.contactShadow,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.44,
       depthWrite: false,
     }),
   );
   contactShadow.rotation.x = -Math.PI / 2;
-  contactShadow.position.y = 0.02;
+  contactShadow.position.y = 0.025;
   root.add(contactShadow);
 
   const factionRing = new THREE.Mesh(
-    new THREE.RingGeometry(role === 'seguranca' ? 0.8 : 0.62, role === 'seguranca' ? 0.92 : 0.72, 24),
+    new THREE.RingGeometry(role === 'seguranca' ? 0.66 : 0.52, role === 'seguranca' ? 0.73 : 0.58, 24),
     new THREE.MeshBasicMaterial({
       color: palette.visor,
       transparent: true,
-      opacity: role === 'player' ? 0.65 : role === 'mercador' ? 0.68 : 0.42,
+      opacity: role === 'player' ? 0.38 : role === 'mercador' ? 0.45 : 0.25,
       side: THREE.DoubleSide,
       depthWrite: false,
     }),
@@ -273,10 +305,10 @@ export function createCharacterRig(
 
   // Floating 3D Emotional State Diamond above AI bots (invisible for player)
   const emotionIndicator = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.19, 0),
-    new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.9 }),
+    new THREE.OctahedronGeometry(0.15, 0),
+    new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.92 }),
   );
-  emotionIndicator.position.y = 2.45;
+  emotionIndicator.position.y = 2.3;
   emotionIndicator.visible = role !== 'player' && role !== 'mercador' && role !== 'contato';
   root.add(emotionIndicator);
 
@@ -307,6 +339,7 @@ export function createCharacterRig(
     emotionIndicator,
     stunRing,
     isPolyfork: false,
+    loadedSlot: null,
     mixer: null,
     actions: {},
     activeClip: null,
@@ -314,7 +347,7 @@ export function createCharacterRig(
   };
 
   if (polyforkLib) {
-    upgradeCharacterRigWithPolyfork(rig, role, polyforkLib, castShadow, skinId);
+    upgradeCharacterRigWithPolyfork(rig, role, polyforkLib, castShadow, skinId, modelPack);
   }
 
   return rig;
@@ -346,15 +379,23 @@ export function upgradeCharacterRigWithPolyfork(
   lib: PolyforkAssetLibrary,
   castShadow: boolean,
   skinId: VegaSkinId = 'sucateira',
+  modelPack: ModelPackId = 'polyfork',
 ): boolean {
-  if (rig.isPolyfork) return true;
-  const slot = getCharacterSlotForRole(role);
+  const slot = getCharacterSlotForRole(role, modelPack);
+  if (rig.isPolyfork && rig.loadedSlot === slot) return true;
   const inst = lib.cloneCharacter(slot, castShadow);
   if (!inst) return false;
 
   rig.visualGroup.clear();
   const modelRoot = inst.scene;
-  const scaleFactor = role === 'seguranca' ? 1.12 : 1.08;
+  const isKaykit = modelPack === 'kaykit';
+  const scaleFactor = isKaykit
+    ? role === 'seguranca'
+      ? 0.96
+      : 0.9
+    : role === 'seguranca'
+      ? 1.12
+      : 1.08;
   modelRoot.scale.setScalar(scaleFactor);
   rig.visualGroup.add(modelRoot);
 
@@ -372,19 +413,28 @@ export function upgradeCharacterRigWithPolyfork(
     rig.visualGroup.add(lantern);
   } else if (role === 'player') {
     const skin = VEGA_SKINS.find((s) => s.id === skinId) ?? VEGA_SKINS[0];
-    // Vega's signature scrap-hook belt / scarf accent so skin choices always pop in TPS
-    const scarf = new THREE.Mesh(
-      new THREE.TorusGeometry(0.24, 0.06, 6, 12),
-      new THREE.MeshStandardMaterial({
+    if (!isKaykit) {
+      // Vega's fitted scavenger pack & gancho canister (replaces clunky neck ring on Polyfork rig)
+      const packMat = new THREE.MeshStandardMaterial({
+        color: skin.suitHex,
+        roughness: 0.65,
+        metalness: 0.15,
+      });
+      const trimAccentMat = new THREE.MeshStandardMaterial({
         color: skin.trimHex,
-        emissive: skin.trimHex,
-        emissiveIntensity: 0.35,
-        roughness: 0.45,
-      }),
-    );
-    scarf.rotation.x = Math.PI / 2;
-    scarf.position.set(0, 1.48, 0.02);
-    rig.visualGroup.add(scarf);
+        roughness: 0.4,
+        metalness: 0.35,
+      });
+      const pack = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.44, 0.2), packMat);
+      pack.position.set(0, 1.15, -0.22);
+      pack.castShadow = castShadow;
+      const canister = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.36, 8), trimAccentMat);
+      canister.rotation.z = Math.PI / 2;
+      canister.position.set(0, 1.38, -0.24);
+      const belt = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.3), trimAccentMat);
+      belt.position.set(0, 0.92, -0.02);
+      rig.visualGroup.add(pack, canister, belt);
+    }
     (rig.factionRing.material as THREE.MeshBasicMaterial).color.setHex(skin.trimHex);
   }
 
@@ -398,6 +448,7 @@ export function upgradeCharacterRigWithPolyfork(
   }
   rig.flashTargets = inst.flashTargets;
   rig.isPolyfork = true;
+  rig.loadedSlot = slot;
   return true;
 }
 
@@ -760,8 +811,8 @@ export function createBushMesh(polyforkLib?: PolyforkAssetLibrary): PropVisualHa
   const visualGroup = new THREE.Group();
   group.add(visualGroup);
 
-  const mat1 = new THREE.MeshStandardMaterial({ color: 0x2d4a2b, roughness: 0.9, metalness: 0.02 });
-  const mat2 = new THREE.MeshStandardMaterial({ color: 0x3b5e34, roughness: 0.85, metalness: 0.02 });
+  const mat1 = new THREE.MeshStandardMaterial({ color: 0x4c8c3a, roughness: 0.85, metalness: 0.02 });
+  const mat2 = new THREE.MeshStandardMaterial({ color: 0x62a648, roughness: 0.82, metalness: 0.02 });
   const c1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15, 0), mat1);
   c1.position.set(0, 0.72, 0);
   c1.scale.set(1.2, 0.78, 1.2);
@@ -821,8 +872,8 @@ export function createTreeMesh(
   const visualGroup = new THREE.Group();
   group.add(visualGroup);
 
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4b382a, roughness: 0.92, metalness: 0.02 });
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x2b4728, roughness: 0.82, metalness: 0.03 });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6e4f37, roughness: 0.9, metalness: 0.02 });
+  const leafMat = new THREE.MeshStandardMaterial({ color: 0x3f8236, roughness: 0.78, metalness: 0.03 });
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.38, 2.4, 7), trunkMat);
   trunk.position.y = 1.2;
   trunk.castShadow = castShadow;
@@ -867,7 +918,7 @@ export function createBoulderMesh(
 
   const rock = new THREE.Mesh(
     new THREE.DodecahedronGeometry(2.0, 0),
-    new THREE.MeshStandardMaterial({ color: 0x4b4a46, roughness: 0.92, metalness: 0.05 }),
+    new THREE.MeshStandardMaterial({ color: 0x8a877d, roughness: 0.88, metalness: 0.05 }),
   );
   rock.position.y = 0.95;
   rock.scale.set(1.15, 0.82, 1.05);
@@ -1202,15 +1253,10 @@ export function createCityLandmarkMesh(
     upgraded: false,
     applyUpgrade: (lib, shadow) => {
       if (handle.upgraded) return true;
-      const spec = POLYFORK_SPEC_BY_SLOT.get(slot);
       const model = lib.cloneProp(slot, shadow);
-      if (!model || !spec) return false;
+      if (!model) return false;
       visualGroup.clear();
-      model.scale.set(
-        targetSize.x / Math.max(0.2, spec.sizeM.x),
-        targetSize.y / Math.max(0.2, spec.sizeM.y),
-        targetSize.z / Math.max(0.2, spec.sizeM.z),
-      );
+      fitModelToBounds(model, targetSize.x, targetSize.y, targetSize.z);
       visualGroup.add(model);
       handle.upgraded = true;
       return true;
@@ -1262,22 +1308,58 @@ export function createEnterableHouse(
   const wallMat = new THREE.MeshStandardMaterial({
     color: spec.wallColor,
     map: textures.concreteAlbedo,
-    roughness: 0.82,
-    metalness: 0.08,
+    roughness: 0.76,
+    metalness: 0.04,
   });
   const trimMat = new THREE.MeshStandardMaterial({
-    color: 0x26292b,
-    roughness: 0.5,
-    metalness: 0.45,
+    color: 0xf4efe6,
+    roughness: 0.52,
+    metalness: 0.08,
+  });
+  const plinthMat = new THREE.MeshStandardMaterial({
+    color: 0x8b8479,
+    roughness: 0.84,
+    metalness: 0.06,
+  });
+  const woodAccentMat = new THREE.MeshStandardMaterial({
+    color: 0x8c5228,
+    roughness: 0.68,
+    metalness: 0.06,
   });
   const glassMat1 = new THREE.MeshStandardMaterial({
     color: 0xbae6fd,
+    emissive: 0x38bdf8,
+    emissiveIntensity: 0.14,
     transparent: true,
-    opacity: 0.52,
+    opacity: 0.68,
     roughness: 0.1,
-    metalness: 0.6,
+    metalness: 0.45,
   });
   const glassMat2 = glassMat1.clone();
+
+  // Base stone foundation skirt + corner pilasters for clean Kenney low-poly look
+  const foundation = new THREE.Mesh(new THREE.BoxGeometry(spec.w + 0.34, 0.28, spec.d + 0.34), plinthMat);
+  foundation.position.y = 0.14;
+  foundation.receiveShadow = true;
+  group.add(foundation);
+
+  for (const cx of [-spec.w / 2 + 0.06, spec.w / 2 - 0.06]) {
+    for (const cz of [-spec.d / 2 + 0.06, spec.d / 2 - 0.06]) {
+      const pilaster = new THREE.Mesh(new THREE.BoxGeometry(0.32, spec.h + 0.08, 0.32), trimMat);
+      pilaster.position.set(cx, spec.h / 2, cz);
+      pilaster.castShadow = castShadow;
+      group.add(pilaster);
+    }
+  }
+
+  // Interior cozy rug under sofa
+  const rug = new THREE.Mesh(
+    new THREE.PlaneGeometry(spec.w * 0.42, spec.d * 0.34),
+    new THREE.MeshStandardMaterial({ color: spec.isSafehouse ? 0xd97706 : 0x64748b, roughness: 0.92 }),
+  );
+  rug.rotation.x = -Math.PI / 2;
+  rug.position.set(-spec.w * 0.12, 0.042, -spec.d * 0.12);
+  group.add(rug);
 
   const addWallSeg = (wx: number, wz: number, ww: number, wd: number, wh = spec.h, wy = wh / 2) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(ww, wh, wd), wallMat);
@@ -1293,59 +1375,131 @@ export function createEnterableHouse(
   let win1Pos = { x: spec.x - spec.w * 0.25, z: spec.z };
   let win2Pos = { x: spec.x + spec.w * 0.25, z: spec.z };
 
+  const addFramedWindow = (wx: number, wz: number, horizontal: boolean, gMat: THREE.MeshStandardMaterial) => {
+    const frame = new THREE.Mesh(
+      new THREE.BoxGeometry(horizontal ? 2.04 : 0.62, 1.32, horizontal ? 0.62 : 2.04),
+      trimMat,
+    );
+    frame.position.set(wx, 1.62, wz);
+    group.add(frame);
+
+    const win = new THREE.Mesh(
+      new THREE.BoxGeometry(horizontal ? 1.72 : 0.66, 1.04, horizontal ? 0.66 : 1.72),
+      gMat,
+    );
+    win.position.set(wx, 1.62, wz);
+    group.add(win);
+    windowMeshes.push(win);
+
+    // Exterior sill & flower planter box
+    const outOffset = horizontal ? (wz > 0 ? 0.38 : -0.38) : (wx > 0 ? 0.38 : -0.38);
+    const box = new THREE.Mesh(
+      new THREE.BoxGeometry(horizontal ? 1.8 : 0.32, 0.22, horizontal ? 0.32 : 1.8),
+      woodAccentMat,
+    );
+    box.position.set(horizontal ? wx : wx + outOffset, 0.9, horizontal ? wz + outOffset : wz);
+    group.add(box);
+    const greenery = new THREE.Mesh(
+      new THREE.BoxGeometry(horizontal ? 1.56 : 0.24, 0.16, horizontal ? 0.24 : 1.56),
+      new THREE.MeshStandardMaterial({ color: 0x4d993e, roughness: 0.85 }),
+    );
+    greenery.position.set(box.position.x, 1.06, box.position.z);
+    group.add(greenery);
+    return win;
+  };
+
   const addHorizontalSide = (side: 'north' | 'south') => {
     const wz = side === 'north' ? -spec.d / 2 + wallThick / 2 : spec.d / 2 - wallThick / 2;
+    const outSign = side === 'south' ? 1 : -1;
     if (spec.doorSide === side) {
       const segW = Math.max(0.8, (spec.w - doorWidth) / 2);
       addWallSeg(-spec.w / 2 + segW / 2, wz, segW, wallThick);
       addWallSeg(spec.w / 2 - segW / 2, wz, segW, wallThick);
       addWallSeg(0, wz, doorWidth, wallThick, 0.85, spec.h - 0.425);
 
+      // Door jambs, lintel, porch step & overhanging canopy
+      const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.18, spec.h - 0.75, wallThick + 0.12), trimMat);
+      jambL.position.set(-doorWidth / 2 + 0.08, (spec.h - 0.75) / 2, wz);
+      const jambR = jambL.clone();
+      jambR.position.x = doorWidth / 2 - 0.08;
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorWidth + 0.28, 0.22, wallThick + 0.18), trimMat);
+      lintel.position.set(0, spec.h - 0.82, wz);
+      const step = new THREE.Mesh(new THREE.BoxGeometry(doorWidth + 0.6, 0.16, 1.15), plinthMat);
+      step.position.set(0, 0.08, wz + outSign * 0.72);
+      const canopy = new THREE.Mesh(
+        new THREE.BoxGeometry(doorWidth + 0.8, 0.16, 1.2),
+        new THREE.MeshStandardMaterial({ color: spec.roofColor, roughness: 0.65 }),
+      );
+      canopy.position.set(0, spec.h - 0.55, wz + outSign * 0.72);
+      canopy.rotation.x = outSign * 0.18;
+      group.add(jambL, jambR, lintel, step, canopy);
+
       doorPivot.position.set(-doorWidth / 2 + 0.15, 0, wz);
       const doorPanel = new THREE.Mesh(
         new THREE.BoxGeometry(doorWidth - 0.3, spec.h - 0.9, 0.16),
-        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.72 }),
+        woodAccentMat,
       );
       doorPanel.position.set((doorWidth - 0.3) / 2, (spec.h - 0.9) / 2, 0);
       doorPanel.castShadow = castShadow;
-      doorPivot.add(doorPanel);
+      const knob = new THREE.Mesh(
+        new THREE.SphereGeometry(0.08, 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2 }),
+      );
+      knob.position.set(doorWidth - 0.62, 1.1, outSign * 0.12);
+      doorPivot.add(doorPanel, knob);
       group.add(doorPivot);
       doorWorldPos = { x: spec.x, z: spec.z + wz };
     } else {
       addWallSeg(0, wz, spec.w, wallThick);
-      const win = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.15, 0.56), glassMat1);
-      win.position.set(0, 1.55, wz);
-      group.add(win);
-      windowMeshes.push(win);
+      addFramedWindow(0, wz, true, glassMat1);
       win1Pos = { x: spec.x, z: spec.z + wz };
     }
   };
 
   const addVerticalSide = (side: 'west' | 'east') => {
     const wx = side === 'west' ? -spec.w / 2 + wallThick / 2 : spec.w / 2 - wallThick / 2;
+    const outSign = side === 'east' ? 1 : -1;
     if (spec.doorSide === side) {
       const segD = Math.max(0.8, (spec.d - doorWidth) / 2);
       addWallSeg(wx, -spec.d / 2 + segD / 2, wallThick, segD);
       addWallSeg(wx, spec.d / 2 - segD / 2, wallThick, segD);
       addWallSeg(wx, 0, wallThick, doorWidth, 0.85, spec.h - 0.425);
 
+      const jambN = new THREE.Mesh(new THREE.BoxGeometry(wallThick + 0.12, spec.h - 0.75, 0.18), trimMat);
+      jambN.position.set(wx, (spec.h - 0.75) / 2, -doorWidth / 2 + 0.08);
+      const jambS = jambN.clone();
+      jambS.position.z = doorWidth / 2 - 0.08;
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(wallThick + 0.18, 0.22, doorWidth + 0.28), trimMat);
+      lintel.position.set(wx, spec.h - 0.82, 0);
+      const step = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, doorWidth + 0.6), plinthMat);
+      step.position.set(wx + outSign * 0.72, 0.08, 0);
+      const canopy = new THREE.Mesh(
+        new THREE.BoxGeometry(1.2, 0.16, doorWidth + 0.8),
+        new THREE.MeshStandardMaterial({ color: spec.roofColor, roughness: 0.65 }),
+      );
+      canopy.position.set(wx + outSign * 0.72, spec.h - 0.55, 0);
+      canopy.rotation.z = -outSign * 0.18;
+      group.add(jambN, jambS, lintel, step, canopy);
+
       doorPivot.position.set(wx, 0, -doorWidth / 2 + 0.15);
       const doorPanel = new THREE.Mesh(
         new THREE.BoxGeometry(0.16, spec.h - 0.9, doorWidth - 0.3),
-        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.72 }),
+        woodAccentMat,
       );
       doorPanel.position.set(0, (spec.h - 0.9) / 2, (doorWidth - 0.3) / 2);
       doorPanel.castShadow = castShadow;
-      doorPivot.add(doorPanel);
+      const knob = new THREE.Mesh(
+        new THREE.SphereGeometry(0.08, 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2 }),
+      );
+      knob.position.set(outSign * 0.12, 1.1, doorWidth - 0.62);
+      doorPivot.add(doorPanel, knob);
       group.add(doorPivot);
       doorWorldPos = { x: spec.x + wx, z: spec.z };
     } else {
       addWallSeg(wx, 0, wallThick, spec.d);
       if (windowMeshes.length < 2) {
-        const win = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.15, 1.8), glassMat2);
-        win.position.set(wx, 1.55, 0);
-        group.add(win);
-        windowMeshes.push(win);
+        addFramedWindow(wx, 0, false, glassMat2);
         win2Pos = { x: spec.x + wx, z: spec.z };
       }
     }
@@ -1356,20 +1510,20 @@ export function createEnterableHouse(
   addVerticalSide('west');
   addVerticalSide('east');
 
-  // Polyfork furniture
-  const sofa = createCityLandmarkMesh('furniture_sofa', { x: 2.2, y: 1.0, z: 1.05 }, 0x854d0e, polyforkLib, false);
+  // KayKit + Polyfork interior furniture
+  const sofa = createCityLandmarkMesh('kaykit_couch', { x: 2.3, y: 1.05, z: 1.15 }, 0xb45309, polyforkLib, false);
   sofa.group.position.set(-spec.w * 0.22, 0.04, -spec.d * 0.18);
   group.add(sofa.group);
   propHandles.push(sofa);
 
-  const table = createCityLandmarkMesh('furniture_table', { x: 0.75, y: 0.65, z: 0.75 }, 0x78350f, polyforkLib, false);
+  const table = createCityLandmarkMesh('kaykit_table', { x: 1.45, y: 0.78, z: 0.95 }, 0x92400e, polyforkLib, false);
   table.group.position.set(0, 0.04, -spec.d * 0.22);
   group.add(table.group);
   propHandles.push(table);
 
   // Tier 1/2 interactive appliances inside the house
-  const tvMat = new THREE.MeshStandardMaterial({ color: 0x111827, emissive: 0x1e293b, emissiveIntensity: 0.25 });
-  const tvBody = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.85, 0.24), new THREE.MeshStandardMaterial({ color: 0x18181b }));
+  const tvMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x38bdf8, emissiveIntensity: 0.28 });
+  const tvBody = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.85, 0.24), new THREE.MeshStandardMaterial({ color: 0x27272a }));
   tvBody.position.set(-spec.w * 0.24, 0.9, spec.d * 0.28);
   const tvScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.65), tvMat);
   tvScreen.position.set(0, 0, -0.13);
@@ -1379,7 +1533,7 @@ export function createEnterableHouse(
 
   const radioMesh = new THREE.Mesh(
     new THREE.BoxGeometry(0.56, 0.34, 0.28),
-    new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.55 }),
+    new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 }),
   );
   radioMesh.position.set(0, 0.85, -spec.d * 0.22);
   group.add(radioMesh);
@@ -1387,30 +1541,37 @@ export function createEnterableHouse(
   const lampMat = new THREE.MeshStandardMaterial({
     color: 0xfef3c7,
     emissive: 0xfbbf24,
-    emissiveIntensity: 1.2,
+    emissiveIntensity: 1.25,
   });
-  const lampOrb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), lampMat);
-  lampOrb.position.set(-spec.w * 0.32, 1.35, -spec.d * 0.28);
-  group.add(lampOrb);
+  const lampHandle = createCityLandmarkMesh('kaykit_lamp', { x: 0.65, y: 1.75, z: 0.65 }, 0x78350f, polyforkLib, false);
+  lampHandle.group.position.set(-spec.w * 0.32, 0.04, -spec.d * 0.28);
+  const lampOrb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), lampMat);
+  lampOrb.position.set(-spec.w * 0.32, 1.52, -spec.d * 0.28);
+  group.add(lampHandle.group, lampOrb);
+  propHandles.push(lampHandle);
 
-  const stoveMat = new THREE.MeshStandardMaterial({ color: 0x334155, emissive: 0x000000, emissiveIntensity: 0 });
+  const stoveMat = new THREE.MeshStandardMaterial({ color: 0x475569, emissive: 0x000000, emissiveIntensity: 0 });
   const stove = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.9, 0.8), stoveMat);
   stove.position.set(spec.w * 0.3, 0.45, -spec.d * 0.26);
   group.add(stove);
 
   const fridge = new THREE.Mesh(
     new THREE.BoxGeometry(0.92, 1.9, 0.85),
-    new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.35, metalness: 0.3 }),
+    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.32, metalness: 0.2 }),
   );
   fridge.position.set(spec.w * 0.32, 0.95, 0.1);
   group.add(fridge);
 
-  const bed = new THREE.Mesh(
-    new THREE.BoxGeometry(2.0, 0.55, 1.2),
-    new THREE.MeshStandardMaterial({ color: spec.isSafehouse ? 0x15803d : 0x7c2d12, roughness: 0.72 }),
+  const bedHandle = createCityLandmarkMesh(
+    'kaykit_bed',
+    { x: 1.55, y: 0.95, z: 2.2 },
+    spec.isSafehouse ? 0x16a34a : 0xb45309,
+    polyforkLib,
+    false,
   );
-  bed.position.set(spec.w * 0.22, 0.28, spec.d * 0.22);
-  group.add(bed);
+  bedHandle.group.position.set(spec.w * 0.22, 0.04, spec.d * 0.22);
+  group.add(bedHandle.group);
+  propHandles.push(bedHandle);
 
   let diaryPos: { x: number; z: number } | undefined;
   let photoPos: { x: number; z: number } | undefined;
@@ -1432,21 +1593,52 @@ export function createEnterableHouse(
     photoPos = { x: spec.x + 0.32, z: spec.z - spec.d * 0.18 };
   }
 
-  // Cutaway Roof Group
+  // Stylized Pitched Gable Cutaway Roof Group (ExtrudeGeometry + Fascia Eaves + Chimney)
   const roofGroup = new THREE.Group();
-  const roofBase = new THREE.Mesh(
-    new THREE.BoxGeometry(spec.w + 0.5, 0.36, spec.d + 0.5),
-    new THREE.MeshStandardMaterial({ color: spec.roofColor, roughness: 0.72, metalness: 0.18 }),
+  const roofMat = new THREE.MeshStandardMaterial({
+    color: spec.roofColor,
+    map: textures.roofShingles,
+    roughness: 0.68,
+    metalness: 0.08,
+  });
+  const eaveTrim = new THREE.Mesh(new THREE.BoxGeometry(spec.w + 0.85, 0.22, spec.d + 0.85), trimMat);
+  eaveTrim.position.y = spec.h + 0.09;
+  eaveTrim.castShadow = castShadow;
+  eaveTrim.receiveShadow = true;
+
+  const halfW = (spec.w + 0.9) / 2;
+  const ridgeH = 2.05;
+  const gableShape = new THREE.Shape();
+  gableShape.moveTo(-halfW, 0);
+  gableShape.lineTo(0, ridgeH);
+  gableShape.lineTo(halfW, 0);
+  gableShape.closePath();
+
+  const roofDepth = spec.d + 0.9;
+  const gableGeo = new THREE.ExtrudeGeometry(gableShape, {
+    depth: roofDepth,
+    bevelEnabled: true,
+    bevelThickness: 0.08,
+    bevelSize: 0.06,
+    bevelSegments: 2,
+  });
+  gableGeo.translate(0, 0, -roofDepth / 2);
+  const gableMesh = new THREE.Mesh(gableGeo, roofMat);
+  gableMesh.position.y = spec.h + 0.18;
+  gableMesh.castShadow = castShadow;
+  gableMesh.receiveShadow = true;
+
+  const ridgeBeam = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.2, roofDepth + 0.16), trimMat);
+  ridgeBeam.position.y = spec.h + 0.18 + ridgeH;
+
+  const chimney = new THREE.Mesh(
+    new THREE.BoxGeometry(0.75, 1.5, 0.75),
+    new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.85 }),
   );
-  roofBase.position.y = spec.h + 0.18;
-  roofBase.castShadow = castShadow;
-  roofBase.receiveShadow = true;
+  chimney.position.set(-spec.w * 0.25, spec.h + 1.45, -spec.d * 0.2);
+  chimney.castShadow = castShadow;
 
-  const roofCap = new THREE.Mesh(new THREE.BoxGeometry(spec.w * 0.72, 0.48, spec.d * 0.72), trimMat);
-  roofCap.position.y = spec.h + 0.6;
-  roofCap.castShadow = castShadow;
-
-  roofGroup.add(roofBase, roofCap);
+  roofGroup.add(eaveTrim, gableMesh, ridgeBeam, chimney);
   group.add(roofGroup);
 
   return {
@@ -1583,4 +1775,163 @@ export function createGanchoBeamMesh(): GanchoBeamHandle {
   group.add(line, claw);
   group.visible = false;
   return { group, line, claw, mat };
+}
+
+export function createStreetLampMesh(polyforkLib?: PolyforkAssetLibrary, castShadow = true): PropVisualHandle {
+  const group = new THREE.Group();
+  const visualGroup = new THREE.Group();
+  group.add(visualGroup);
+
+  const iron = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.45, metalness: 0.65 });
+  const bulb = new THREE.MeshStandardMaterial({
+    color: 0xfef9c3,
+    emissive: 0xfde047,
+    emissiveIntensity: 0.9,
+    roughness: 0.2,
+  });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.45, 8), iron);
+  base.position.y = 0.225;
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 3.7, 8), iron);
+  pole.position.y = 2.05;
+  pole.castShadow = castShadow;
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.1, 0.1), iron);
+  arm.position.set(0.32, 3.85, 0);
+  const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.26, 0.32), bulb);
+  lantern.position.set(0.6, 3.72, 0);
+  visualGroup.add(base, pole, arm, lantern);
+
+  const handle: PropVisualHandle = {
+    group,
+    visualGroup,
+    slot: 'kaykit_streetlight',
+    upgraded: false,
+    applyUpgrade: (lib, shadow) => {
+      if (handle.upgraded) return true;
+      const model = lib.cloneProp('kaykit_streetlight', shadow);
+      if (!model) return false;
+      visualGroup.clear();
+      fitModelToBounds(model, 1.35, 4.2, 1.35);
+      visualGroup.add(model);
+      handle.upgraded = true;
+      return true;
+    },
+  };
+  if (polyforkLib) handle.applyUpgrade(polyforkLib, castShadow);
+  return handle;
+}
+
+export function createParkBenchMesh(polyforkLib?: PolyforkAssetLibrary, castShadow = true): PropVisualHandle {
+  const group = new THREE.Group();
+  const visualGroup = new THREE.Group();
+  group.add(visualGroup);
+
+  const wood = new THREE.MeshStandardMaterial({ color: 0xb46930, roughness: 0.75 });
+  const iron = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.4, metalness: 0.75 });
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.12, 0.62), wood);
+  seat.position.y = 0.48;
+  seat.castShadow = castShadow;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.46, 0.12), wood);
+  back.position.set(0, 0.82, -0.26);
+  back.rotation.x = -0.14;
+  back.castShadow = castShadow;
+  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.48, 0.56), iron);
+  legL.position.set(-0.78, 0.24, 0);
+  const legR = legL.clone();
+  legR.position.x = 0.78;
+  visualGroup.add(seat, back, legL, legR);
+
+  const handle: PropVisualHandle = {
+    group,
+    visualGroup,
+    slot: 'kaykit_bench',
+    upgraded: false,
+    applyUpgrade: (lib, shadow) => {
+      if (handle.upgraded) return true;
+      const model = lib.cloneProp('kaykit_bench', shadow);
+      if (!model) return false;
+      visualGroup.clear();
+      fitModelToBounds(model, 2.0, 0.95, 0.8);
+      visualGroup.add(model);
+      handle.upgraded = true;
+      return true;
+    },
+  };
+  if (polyforkLib) handle.applyUpgrade(polyforkLib, castShadow);
+  return handle;
+}
+
+export function createFenceSegmentMesh(length = 4.2, castShadow = true): THREE.Group {
+  const group = new THREE.Group();
+  const wood = new THREE.MeshStandardMaterial({ color: 0xe7dfd1, roughness: 0.72 });
+  const postA = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.05, 0.18), wood);
+  postA.position.set(-length / 2, 0.525, 0);
+  postA.castShadow = castShadow;
+  const postB = postA.clone();
+  postB.position.x = length / 2;
+  const railTop = new THREE.Mesh(new THREE.BoxGeometry(length, 0.12, 0.08), wood);
+  railTop.position.y = 0.84;
+  const railMid = new THREE.Mesh(new THREE.BoxGeometry(length, 0.12, 0.08), wood);
+  railMid.position.y = 0.44;
+  group.add(postA, postB, railTop, railMid);
+  return group;
+}
+
+export function createCloudClusterMesh(polyforkLib?: PolyforkAssetLibrary): PropVisualHandle {
+  const group = new THREE.Group();
+  const visualGroup = new THREE.Group();
+  group.add(visualGroup);
+
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    emissive: 0xe0f2fe,
+    emissiveIntensity: 0.18,
+    roughness: 0.95,
+    metalness: 0,
+  });
+  const blobs: Array<[number, number, number, number, number, number]> = [
+    [0, 0, 0, 4.2, 1.8, 2.8],
+    [-2.8, -0.35, 0.3, 2.8, 1.3, 2.2],
+    [2.7, -0.25, -0.2, 3.0, 1.4, 2.3],
+    [0.6, 0.65, 0.2, 2.5, 1.3, 2.0],
+  ];
+  for (const [x, y, z, sx, sy, sz] of blobs) {
+    const m = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 0), mat);
+    m.position.set(x, y, z);
+    m.scale.set(sx, sy, sz);
+    visualGroup.add(m);
+  }
+
+  const handle: PropVisualHandle = {
+    group,
+    visualGroup,
+    slot: 'kenney_cloud',
+    upgraded: false,
+    applyUpgrade: (lib) => {
+      if (handle.upgraded) return true;
+      const sample = lib.cloneProp('kenney_cloud', false);
+      if (!sample) return false;
+      visualGroup.clear();
+      const lobes: Array<[number, number, number, number, number, number]> = [
+        [0, -0.8, 0, 6.2, 2.2, 3.8],
+        [-3.1, -1.0, 0.35, 4.4, 1.7, 3.0],
+        [3.0, -0.95, -0.25, 4.7, 1.8, 3.1],
+        [0.5, 0.1, 0.15, 3.7, 1.65, 2.7],
+      ];
+      for (let i = 0; i < lobes.length; i++) {
+        const [x, y, z, sx, sy, sz] = lobes[i];
+        const puff = i === 0 ? sample : lib.cloneProp('kenney_cloud', false);
+        if (!puff) continue;
+        fitModelToBounds(puff, 1, 1, 1);
+        const wrapper = new THREE.Group();
+        wrapper.add(puff);
+        wrapper.scale.set(sx, sy, sz);
+        wrapper.position.set(x, y, z);
+        visualGroup.add(wrapper);
+      }
+      handle.upgraded = true;
+      return true;
+    },
+  };
+  if (polyforkLib) handle.applyUpgrade(polyforkLib, false);
+  return handle;
 }

@@ -29,6 +29,7 @@ export const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = {
   colorblindMode: 'none',
   assistedAim: true,
   cameraMode: 'tps',
+  modelPack: 'polyfork',
   touchControls: 'auto',
   touchAutoFire: true,
   touchScale: 1.0,
