@@ -4,14 +4,30 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Detecta se está dentro de dist/ ou na raiz do projeto
+# Detecta se está dentro de dist/, na raiz do projeto, ou em scripts/linux-offline/
+PROJECT_ROOT="$SCRIPT_DIR"
+if [ ! -f "$PROJECT_ROOT/package.json" ] && [ -f "$SCRIPT_DIR/../../package.json" ]; then
+  PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+fi
+
 if [ -f "$SCRIPT_DIR/index.html" ] && [ -d "$SCRIPT_DIR/assets" ]; then
   SITE_DIR="$SCRIPT_DIR"
-elif [ -f "$SCRIPT_DIR/dist/index.html" ]; then
-  SITE_DIR="$SCRIPT_DIR/dist"
+elif [ -f "$PROJECT_ROOT/dist/index.html" ]; then
+  SITE_DIR="$PROJECT_ROOT/dist"
+elif [ -f "$PROJECT_ROOT/package.json" ] && command -v npm >/dev/null 2>&1; then
+  echo "Pasta dist/ ainda não foi compilada neste pacote."
+  if [ ! -d "$PROJECT_ROOT/node_modules" ]; then
+    echo "Instalando dependências de build (sem usar sudo)..."
+    (cd "$PROJECT_ROOT" && npm install --no-audit --no-fund)
+  fi
+  echo "Gerando versão offline em dist/..."
+  (cd "$PROJECT_ROOT" && npm run build)
+  SITE_DIR="$PROJECT_ROOT/dist"
 else
-  echo "Erro: pasta build (index.html + assets/) não encontrada."
-  echo "Execute 'npm run build' no projeto original ou copie a pasta dist/ inteira."
+  echo "Erro: pasta build (dist/index.html) não encontrada e 'npm' não está disponível no PATH."
+  echo "Opções:"
+  echo "  1) Se já tem Node.js/nvm, rode sem sudo: npm install && npm run build"
+  echo "  2) Ou copie a pasta dist/ já compilada."
   read -r -p "Pressione Enter para sair..." || true
   exit 1
 fi

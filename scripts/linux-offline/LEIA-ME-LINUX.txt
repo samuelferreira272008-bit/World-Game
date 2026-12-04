@@ -6,10 +6,12 @@ no Linux, sem precisar instalar Node.js, npm ou qualquer pacote!
 
 COMO JOGAR OFFLINE (PASSO A PASSO):
 ------------------------------------
-1. Copie esta pasta inteira ("dist") para qualquer lugar do seu PC Linux.
-2. Abra o terminal na pasta (ou dê permissão de execução uma única vez):
+1. Copie a pasta "dist" pronta (não precisa de Node.js/npm) OU a pasta raiz do projeto.
+2. Abra o terminal na pasta e execute SEM sudo:
      chmod +x jogar-offline.sh
      ./jogar-offline.sh
+   (Se você baixou apenas o código-fonte sem a pasta dist/, o script também
+   executa automaticamente 'npm install && npm run build' na primeira vez.)
 3. O script inicia um servidor local leve usando Python 3 (nativo no Linux)
    e abre o navegador automaticamente em http://127.0.0.1:4173/.
 
